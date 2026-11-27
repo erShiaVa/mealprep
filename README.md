@@ -1,5 +1,4 @@
 # mealprep-app
-Auf einen Blick
 👉🏼 Ziel:
 Essensplanung, Einkaufsliste und Nährwerte in einer eigenen App auf deniPhone
 
