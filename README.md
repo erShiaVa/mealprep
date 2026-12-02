@@ -2,6 +2,8 @@
 
 <p>Meine persönliche App für die Wochenplanung beim Essen: Gerichte planen, automatisch einkaufen, Nährwerte im Blick behalten. Direkt auf dem iPhone-Homebildschirm.</p>
 
+![MealPrep – Woche, Einkauf, Übersicht, Bibliothek](screenshots/mealprep-screens.png)
+
 <h2>Auf einen Blick</h2>
 
 <table>
