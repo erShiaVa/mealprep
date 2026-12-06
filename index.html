@@ -367,6 +367,13 @@ select.ein{text-align:left}
 .dhead .h1{overflow-wrap:anywhere}
 .plink{align-self:flex-start;min-height:44px;margin:-6px 0 -8px;border:none;background:none;padding:0;color:var(--teal-d);font-weight:700;font-size:15px}
 .pav{width:52px;height:52px;border-radius:50%;border:2px solid var(--peach);background:#fff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* Version 1.3 · US-8 (03 W): Kopf „Rest | 64“, Profilbild 64 pt, 3 pt weißer Rand, weicher Schatten rundum – kein overflow:hidden am Bild oder seinen Eltern */
+.dhead13{display:flex;flex-direction:column;gap:6px}
+.dhrow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
+.dhrow .h1{overflow-wrap:anywhere}
+.pav64{width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#fff;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(43,53,51,.14);flex:none}
+.pav64 .avimg,.pav64 .avlet,.pav64 .avnone{width:58px;height:58px}
+.pav64 .avlet{font-size:24px}
 .avimg{display:block;border-radius:50%;object-fit:cover}
 .avlet{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--terra);color:#fff;font-family:var(--f-title);font-weight:700}
 .avnone{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--peach)}
@@ -400,6 +407,49 @@ select.ein{text-align:left}
 .ndval{font-size:14px;color:var(--grau);white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 .ndval b{color:var(--anth)}
 .ndval.over,.ndval.over b{color:var(--rot)}
+/* Version 1.3 · US-10: Anleitung (03 Y/Z/AA/AB) */
+.stlist{background:#fff;border:1px solid var(--linie);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.stsw{position:relative;overflow:hidden;border-bottom:1px solid var(--seg);background:var(--rot)}
+.stdel{position:absolute;top:0;right:0;bottom:0;width:84px;border:none;background:var(--rot);color:#fff;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.strow{position:relative;width:100%;min-height:56px;border:none;background:#fff;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;text-align:left;color:var(--anth);font-family:var(--f-text);transition:transform .2s ease-out;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.strow.ro{border-bottom:1px solid var(--seg);cursor:default}
+.stlist>.strow.ro:last-child{border-bottom:none}
+.stsw.open .strow{transform:translateX(-84px)}
+.stnum{width:28px;height:28px;border-radius:50%;background:var(--peach);color:var(--terra-dk);font-family:var(--f-title);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.stnum.on{background:var(--teal);color:#fff}
+.sttxt{font-size:16px;line-height:1.45;min-width:0;overflow-wrap:anywhere;padding-top:1px}
+.stdt{display:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;font-size:13px;color:var(--teal-d);background:var(--ablage);padding-left:8px}
+.stedit{position:relative;padding:12px 14px 12px 15px;border-bottom:1px solid var(--seg);display:flex;flex-direction:column;gap:8px;background:#fff}
+.stedit::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)}
+.stg2{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.stg3{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:12px;align-items:start}
+.stbtns{display:grid;grid-template-columns:28px 44px 44px minmax(0,1fr) 44px 44px;gap:8px;align-items:center;column-gap:8px}
+.stta{min-height:0;padding:10px 12px;font-family:var(--f-text);font-size:16px;line-height:1.45;resize:none;border:1.5px solid var(--teal);border-radius:12px;width:100%;display:block}
+.stmv{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--linie);background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.stmv:disabled{opacity:.4;cursor:default}
+.stadd{width:100%;min-height:52px;border:none;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--teal-d);font-weight:700;font-size:15px;font-family:var(--f-text)}
+.stend{display:none}
+/* Ziehen: Schritte als einzelne Karten, Liste klappt nicht zu */
+.stlist.drag{background:transparent;border:none;border-radius:0;overflow:visible;gap:8px}
+.stlist.drag .stsw,.stlist.drag .fsrow{border:1px solid var(--linie);border-radius:16px;background:#fff}
+.stlist.drag .stsw .strow{border-radius:16px}
+.stlist.drag .stdel,.stlist.drag .stadd,.stlist.drag .stedit{display:none}
+.stlist.drag .lifted{opacity:.35}
+.stlist.drag .over{background:var(--ablage)!important;box-shadow:inset 3px 0 0 var(--teal)}
+.stlist.drag .over .strow{background:var(--ablage)}
+.stlist.drag .over .stdt{display:inline}
+.stlist.drag .stend{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px dashed var(--strich);border-radius:16px;color:var(--grau);font-weight:600;font-size:13px}
+.stlist.drag .stend.over{border-style:solid;border-color:var(--linie);color:var(--teal-d);font-weight:700}
+.stghost{position:fixed;z-index:30;pointer-events:none;background:#fff;border:1px solid var(--linie);border-radius:16px;box-shadow:0 12px 28px rgba(43,53,51,.22);transform:rotate(-1.5deg)}
+.stghost .stdt,.stghost .stdel{display:none}
+/* Formular: Anleitung · optional (AB) */
+.fsrow{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:10px 6px 10px 12px;border-bottom:1px solid var(--seg);background:#fff}
+.fsrow .stnum{margin-top:8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fsrow .stdt{right:56px}
+.fsta{border:1.5px solid var(--linie)}
+.fsta:placeholder-shown{border-color:var(--teal)}
+.fsta:focus{border-color:var(--teal)}
 </style>
 </head>
 <body>
@@ -411,7 +461,7 @@ select.ein{text-align:left}
 <script>
 (function(){
 'use strict';
-var APP_VERSION='1.2.0';
+var APP_VERSION='1.3.0';
 var DATA_VERSION=3;
 var KEY='mealprep_data';
 var PREVIEW=document.documentElement.classList.contains('preview')||!!window.__MEALPREP_PREVIEW;
@@ -719,7 +769,7 @@ var I={
   pen:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>',
   note:'<path d="M6 4h8.5L18 7.5V20H6z"/><path d="M9 11h6M9 15h4"/>',undo:'<path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/>',
   star:'<path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
-  image:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  image:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
   share:'<path d="M12 14V4M8 8l4-4 4 4"/><path d="M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/>',
   person:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',camera:'<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   dots:'<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'
@@ -769,7 +819,7 @@ var route='dashboard',param=null,detailBack='woche';
 function setRoute(r,p){
   if(r==='gericht'&&route!=='gericht'&&route!=='form')detailBack=route;
   if(r==='einkauf'){shopUI.week=p||todayKey();p=null}
-  route=r;param=p||null;detailUI.adding=null;detailUI.ing=null;detailUI.edit=null;detailUI.iopen=null;shopUI.rename=null;shopUI.copen=null;if(!PREVIEW){try{history.replaceState(null,'','#'+r+(p?'/'+p:''))}catch(e){}}render();var a=document.getElementById('app');a.scrollTop=0;window.scrollTo(0,0)}
+  route=r;param=p||null;detailUI.adding=null;detailUI.ing=null;detailUI.edit=null;detailUI.iopen=null;detailUI.step=null;detailUI.stepAdd=null;detailUI.sopen=null;shopUI.rename=null;shopUI.copen=null;if(!PREVIEW){try{history.replaceState(null,'','#'+r+(p?'/'+p:''))}catch(e){}}render();var a=document.getElementById('app');a.scrollTop=0;window.scrollTo(0,0)}
 function renderTabs(){
   var active=route==='vorlage'?'bibliothek':route==='gericht'?(detailBack==='dashboard'||detailBack==='bibliothek'?detailBack:'woche'):route;
   document.getElementById('tabbar').innerHTML=TABS.map(function(t){
@@ -803,10 +853,10 @@ var SCREENS={
     if(!dashUI.week){dashUI.week=weekKey(today);dashUI.sel=(today.getDay()+6)%7}
     var key=dashUI.week,w=DB.weeks[key],dishes=w?w.dishes:[],cooked=dishes.filter(function(d){return d.cooked}).length;
     var pn=profName(),pe=profEmpty();
-    var html='<header class="dhead"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><p class="label">Deine Woche</p><h1 class="h1">'+(pn?'Hallo '+esc(pn):'Hallo!')+'</h1>'+
+    var html='<header class="dhead13"><p class="label">Deine Woche</p><div class="dhrow"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h1 class="h1">'+(pn?'Hallo '+esc(pn):'Hallo!')+'</h1>'+
       (pe?'<button type="button" class="plink" data-go="profil">+ Profil anlegen</button>':'')+'<p class="sub" style="font-size:14px">'+
       (dishes.length?dishes.length+(dishes.length===1?' Gericht':' Gerichte')+' · '+cooked+' gekocht':'Noch nicht geplant')+'</p></div>'+
-      '<button type="button" class="pav" aria-label="Profil" data-go="profil">'+avatarHtml(48)+'</button></header>';
+      '<button type="button" class="pav64" aria-label="Profil" data-go="profil">'+avatarHtml(58,30)+'</button></div></header>';
     /* Kalender */
     var mo=dashUI.month;
     html+='<section class="card cal" aria-label="Kalender"><div class="row" style="justify-content:space-between">'+
@@ -931,7 +981,7 @@ var SCREENS={
       '<div class="bar" style="height:10px"><div style="height:10px;width:'+Math.round(done/items.length*100)+'%"></div></div></div>';
     html+='<div class="slist" id="slist"><p class="small chint">Beim Ziehen klappen alle Kategorien zu – so siehst du die ganze Reihenfolge.</p>';
     cats.forEach(function(c){
-      var list=items.filter(function(i){return i.cat===c.id}),cd=list.filter(function(i){return i.done}).length;
+      var list=shopOrder(items.filter(function(i){return i.cat===c.id})),cd=list.filter(function(i){return i.done}).length;
       var head='<span class="cname"><span class="label" style="font-size:12px">'+esc(c.name)+'</span>'+(isShared(w,c.id)?sharedTag():'')+'</span><span class="ccount">'+cd+'/'+list.length+'</span><span class="cdroptxt">Hier ablegen</span>';
       html+='<section class="scat"'+(past?'':' data-cdrop="'+c.id+'"')+' aria-label="'+esc(c.name)+'">';
       if(past)html+='<div class="chead ro">'+head+'</div>';
@@ -995,6 +1045,7 @@ function addFromLibrary(libId,key,day){
   key=key||ctxWeek();var w=getWeek(key,true);
   if(w.dishes.length>=7){toast('Maximal 7 Gerichte pro Woche');return}
   var d={id:uid(),name:l.name,bild:l.bild||'teller',bildManuell:true,day:day==null?null:day,portions:l.portions||2.5,cooked:false,tip:l.tip||'',items:JSON.parse(JSON.stringify(l.items)),libId:l.id,carried:false};
+  if(stepsOf(l).length)d.steps=stepsOf(l).slice();/* 1.3: Anleitung wird mitkopiert */
   w.dishes.push(d);addDishToShop(d,w);save();closeSheet();
   if(route==='woche'||route==='dashboard')rerender();else{wocheUI.week=key;setRoute('woche')}
   toast(l.name+' eingeplant · '+(d.day==null?'KW '+kwNum(key)+' · Noch offen':WD[d.day]+' '+dayDate(key,d.day).getDate()+'.'));
@@ -1154,14 +1205,14 @@ function openForm(opts){
   opts=opts||{};formBack={route:route,param:param};
   if(opts.edit){
     var f=findDish(opts.edit);if(!f)return;var d=f.dish,inLib=DB.library.some(function(l){return l.name.toLowerCase()===d.name.toLowerCase()});
-    form={mode:'edit',id:d.id,week:f.week.kw,name:d.name,bild:d.bild,bildManual:true,day:d.day,portions:d.portions,tip:d.tip||'',lib:inLib,error:false,
+    form={mode:'edit',id:d.id,week:f.week.kw,name:d.name,bild:d.bild,bildManual:true,day:d.day,portions:d.portions,tip:d.tip||'',lib:inLib,error:false,steps:formSteps(d),
       items:d.items.map(function(it){return {k:uid(),qty:it.qty==null?'':fmt(it.qty),unit:it.unit,name:it.name,cat:it.cat,catManual:true}})};
   }else if(opts.lib){
     var l=DB.library.find(function(x){return x.id===opts.lib});if(!l)return;
-    form={mode:'lib',id:l.id,week:todayKey(),name:l.name,bild:l.bild||'teller',bildManual:true,day:null,portions:l.portions||2.5,tip:l.tip||'',lib:true,error:false,
+    form={mode:'lib',id:l.id,week:todayKey(),name:l.name,bild:l.bild||'teller',bildManual:true,day:null,portions:l.portions||2.5,tip:l.tip||'',lib:true,error:false,steps:formSteps(l),
       items:(l.items||[]).map(function(it){return {k:uid(),qty:it.qty==null?'':fmt(it.qty),unit:it.unit,name:it.name,cat:it.cat,catManual:true}})};
   }else{
-    form={mode:'new',week:opts.week||ctxWeek(),name:'',bild:'teller',bildManual:false,day:opts.day==null?null:opts.day,portions:2.5,tip:'',lib:true,error:false,
+    form={mode:'new',week:opts.week||ctxWeek(),name:'',bild:'teller',bildManual:false,day:opts.day==null?null:opts.day,portions:2.5,tip:'',lib:true,error:false,steps:[],
       items:[{k:uid(),qty:'',unit:'g',name:'',cat:null,catManual:false},{k:uid(),qty:'',unit:'g',name:'',cat:null,catManual:false}]};
   }
   closeSheet();setRoute('form');
@@ -1217,8 +1268,9 @@ function formScreen(){
     '<div class="ilist">'+F.items.map(formRowHtml).join('')+'<button type="button" class="addrow" style="justify-content:center;min-height:52px" data-act="form-additem">'+svg('plus',20,'#276B67',2.2)+'Zutat hinzufügen</button></div>'+
     '<p class="small" style="margin:0 4px;font-size:12px;line-height:1.4">Die Kategorie bestimmt, wo die Zutat auf der Einkaufsliste landet.</p></section>'+
     '<section aria-label="Nährwerte-Vorschau" style="display:flex;flex-direction:column;gap:8px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="label">Nährwerte pro Portion</span><span class="small" style="font-size:12px">Vorschau</span></div><div id="fNut" style="display:flex;flex-direction:column;gap:8px">'+formNutriHtml()+'</div></section>'+
+    formStepsHtml()+
     '<label style="display:flex;flex-direction:column;gap:8px"><span class="label">Tipp (optional)</span><textarea class="fin" id="fTip" rows="3" style="min-height:0;padding:12px;line-height:1.5;resize:none;font-family:var(--f-text);font-size:15px" placeholder="z. B. Kartoffeln im Ofen statt in der Pfanne.">'+esc(F.tip)+'</textarea></label>'+
-    (isLib?'':'<label class="card" style="flex-direction:row;align-items:center;justify-content:space-between;min-height:56px;padding:8px 14px;border-radius:16px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--f-title);font-weight:700;font-size:15px">In Bibliothek speichern</span><span class="small" style="font-size:12px">zum Wiederverwenden in anderen Wochen</span></span><input type="checkbox" id="fLib" style="width:24px;height:24px;accent-color:#2F7F7A;flex:none"'+(F.lib?' checked':'')+'></label>')+
+    (isLib?'':'<label class="card" style="flex-direction:row;align-items:center;justify-content:space-between;min-height:56px;padding:8px 14px;border-radius:16px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--f-title);font-weight:700;font-size:15px">In Bibliothek speichern</span><span class="small" style="font-size:12px">als Grundrezept – mit Zutaten und Anleitung</span></span><input type="checkbox" id="fLib" style="width:24px;height:24px;accent-color:#2F7F7A;flex:none"'+(F.lib?' checked':'')+'></label>')+
     '<button type="button" class="btn" style="min-height:52px" data-act="form-save">'+svg('check',20,'#FFFFFF',2.4)+(isLib?'Vorlage speichern':'Gericht speichern')+'</button>'+
     (isLib?'<button type="button" class="btn" style="background:transparent;color:var(--rot);font-family:var(--f-text);font-size:15px;min-height:48px" data-act="form-delete">'+svg('trash',18,'#A8352F',2)+'Aus der Bibliothek löschen</button>':'')+
     (edit?'<button type="button" class="btn" style="background:transparent;color:var(--rot);font-family:var(--f-text);font-size:15px;min-height:48px" data-act="form-delete">'+svg('trash',18,'#A8352F',2)+'Gericht aus dieser Woche löschen</button>':'')+
@@ -1268,6 +1320,7 @@ function upsertLibrary(d,oldName){
   var ex=DB.library.findIndex(function(l){return l.id===d.libId});
   if(ex<0)ex=DB.library.findIndex(function(l){return names.indexOf(l.name.toLowerCase())>=0});
   var entry={id:ex>=0?DB.library[ex].id:uid(),name:d.name,bild:d.bild,portions:d.portions,tip:d.tip,items:JSON.parse(JSON.stringify(d.items)),fav:ex>=0?!!DB.library[ex].fav:false,saved:new Date().toISOString()};
+  if(stepsOf(d).length)entry.steps=stepsOf(d).slice();
   if(ex>=0)DB.library[ex]=entry;else DB.library.push(entry);
   return {id:entry.id,existed:ex>=0};
 }
@@ -1275,22 +1328,25 @@ function formSave(){
   var F=form;F.name=F.name.trim();
   if(!F.name){F.error=true;rerender();window.scrollTo(0,0);var a=document.getElementById('app');a.scrollTop=0;var n=document.getElementById('fName');if(n)n.focus();return}
   var items=F.items.filter(function(it){return it.name.trim()}).map(function(it){return {name:it.name.trim(),qty:num(it.qty),unit:it.unit,cat:it.cat||suggestCatId(it.name),catManual:!!it.catManual}});
+  /* 1.3: leere Schritte werden beim Speichern weggelassen */
+  var steps=(F.steps||[]).map(function(x){return normStep(x.text)}).filter(Boolean);
+  function setSteps(o){if(steps.length)o.steps=steps.slice();else delete o.steps}
   var d,oldName=null,w;
   if(F.mode==='lib'){
     var li=DB.library.findIndex(function(x){return x.id===F.id});if(li<0){formClose();return}var L=DB.library[li];
-    L.name=F.name;L.bild=F.bild;L.portions=F.portions;L.tip=F.tip.trim();L.items=items;L.saved=new Date().toISOString();
+    L.name=F.name;L.bild=F.bild;L.portions=F.portions;L.tip=F.tip.trim();L.items=items;setSteps(L);L.saved=new Date().toISOString();
     save();formClose();toast('Vorlage gespeichert');return;
   }
   if(F.mode==='edit'){
     var f=findDish(F.id);if(!f){formClose();return}d=f.dish;w=f.week;oldName=d.name;
     var pos=removeDishFromShop(d,w);
-    d.name=F.name;d.bild=F.bild;d.bildManuell=F.bildManual;d.day=F.day;d.portions=F.portions;d.tip=F.tip.trim();d.items=items;
+    d.name=F.name;d.bild=F.bild;d.bildManuell=F.bildManual;d.day=F.day;d.portions=F.portions;d.tip=F.tip.trim();d.items=items;setSteps(d);
     addDishToShop(d,w,pos);
   }else{
     w=getWeek(F.week,true);
     if(w.dishes.length>=7){toast('Maximal 7 Gerichte pro Woche');return}
     d={id:uid(),name:F.name,bild:F.bild,bildManuell:F.bildManual,day:F.day,portions:F.portions,cooked:false,tip:F.tip.trim(),items:items,libId:null,carried:false};
-    w.dishes.push(d);addDishToShop(d,w);
+    setSteps(d);w.dishes.push(d);addDishToShop(d,w);
   }
   if(F.lib)d.libId=upsertLibrary(d,oldName).id;
   save();var wasEdit=F.mode==='edit',key=w.kw;formClose();
@@ -1449,7 +1505,7 @@ function toggleMonth(){dashUI.month=!dashUI.month;if(dashUI.month){var m=mondayO
 /* ---------- Einkaufsliste (M3) ---------- */
 var shopUI={edit:false,adding:null,addingCat:false,week:null,rename:null,copen:null};
 var wocheUI={week:null,noteEdit:null};
-var detailUI={adding:null,ing:null,edit:null,iopen:null,catTouched:false};
+var detailUI={adding:null,ing:null,edit:null,iopen:null,catTouched:false,step:null,stepAdd:null,sopen:null};
 /* Zutat direkt im Detail ergänzen: Gericht + Einkaufsliste der Woche bzw. Vorlage. Ab 1.2 (US-1) bleibt das Grundrezept unverändert */
 function addIngredient(){
   var inp=document.getElementById('ingIn');if(!inp)return;var p=parseManual(inp.value);
@@ -1470,12 +1526,54 @@ function amountTxt(it){if(it.qty==null)return '';return fmt(it.qty)+(it.unit?' '
 function shopRow(it,ed,past){
   var amt=amountTxt(it),nd=(it.dishIds||[]).length;
   if(ed)return '<div class="srow-e"><button type="button" class="delb" aria-label="'+esc(it.name)+' löschen" data-itemdel="'+it.id+'"><span>'+svg('minus',16,'#FFFFFF',2.8)+'</span></button><span style="flex:1;min-width:0;font-weight:600;font-size:15px">'+esc(it.name)+'</span>'+(amt?'<span style="font-weight:700;font-size:14px;white-space:nowrap">'+esc(amt)+'</span>':'')+'</div>';
-  return '<div class="swipe"'+(past?'':' data-swipe="'+it.id+'"')+'><div class="swipe-bg">Löschen</div><button type="button" class="srow'+(it.done?' done':'')+'" aria-pressed="'+it.done+'" data-tick="'+it.id+'">'+
+  return '<div class="swipe" data-sid="'+it.id+'"'+(past?'':' data-swipe="'+it.id+'"')+'><div class="swipe-bg">Löschen</div><button type="button" class="srow'+(it.done?' done':'')+'" aria-pressed="'+it.done+'" data-tick="'+it.id+'">'+
     (it.done?'<span class="cbx on">'+svg('check',16,'#FFFFFF',2.8)+'</span>':'<span class="cbx"></span>')+
     '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span class="sname">'+esc(it.name)+'</span>'+(nd>1||it.fromKw?'<span style="font-size:12px;color:var(--grau)">'+(nd>1?'<b style="color:var(--teal-d)">in '+nd+' Gerichten</b>':'')+(nd>1&&it.fromKw?' · ':'')+(it.fromKw&&!it.done?'aus KW '+kwNum(it.fromKw):'')+'</span>':'')+'</span>'+
     (amt?'<span style="font-weight:700;font-size:14px;white-space:nowrap">'+esc(amt)+'</span>':'')+'</button></div>';
 }
-function tickItem(id){var f=findItem(id);if(!f)return;var it=f.list[f.i];it.done=!it.done;save();rerender()}
+/* Version 1.3 · US-9 (03 X): offene Artikel oben (Reihenfolge der Daten), abgehakte darunter (nach doneAt).
+   Nur Anzeige – die Daten bleiben, wie sie sind. doneAt ist optional (fehlt = bisherige Reihenfolge, vor neu Abgehaktem) → keine Migration.
+   Gerade Abgehaktes (tickPend) bleibt ca. 1 s an seinem Platz; erneutes Antippen nimmt den Fehl-Tipp zurück. */
+var TICK_HOLD=1000,tickPend={};
+function shopOrder(list){
+  var idx={};list.forEach(function(it,i){idx[it.id]=i});
+  var open=list.filter(function(it){return !it.done||tickPend[it.id]});
+  var done=list.filter(function(it){return it.done&&!tickPend[it.id]}).sort(function(a,b){return (a.doneAt||0)-(b.doneAt||0)||idx[a.id]-idx[b.id]});
+  return open.concat(done);
+}
+function tickItem(id){
+  var f=findItem(id);if(!f)return;var it=f.list[f.i];
+  if(tickPend[id]){clearTimeout(tickPend[id]);delete tickPend[id]}
+  it.done=!it.done;
+  if(it.done){it.doneAt=Date.now();tickPend[id]=setTimeout(function(){delete tickPend[id];slideDown(id)},TICK_HOLD)}
+  else delete it.doneAt;
+  save();
+  if(it.done)rerender();else flipRerender();
+}
+function reducedMotion(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+/* Haken entfernen: Liste neu aufbauen, Zeilen gleiten an ihre neue Stelle (FLIP) */
+function flipRerender(){
+  var before={};document.querySelectorAll('[data-sid]').forEach(function(r){before[r.getAttribute('data-sid')]=r.getBoundingClientRect().top});
+  rerender();if(reducedMotion())return;
+  document.querySelectorAll('[data-sid]').forEach(function(r){var b=before[r.getAttribute('data-sid')];if(b==null)return;var d=b-r.getBoundingClientRect().top;if(Math.abs(d)<1)return;
+    r.style.transition='none';r.style.transform='translateY('+d+'px)';r.style.position='relative';r.style.zIndex='1';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.transition='transform .25s ease-out';r.style.transform='';setTimeout(function(){r.style.transition='';r.style.zIndex='';r.style.position=''},280)})})});
+}
+/* Nach ~1 s: Zeile ans Ende ihrer Kategorie schieben – ohne Neuaufbau der Liste, damit laufendes Wischen/Ziehen/Tippen nicht abreißt */
+function slideDown(id){
+  if(route!=='einkauf')return;
+  var row=document.querySelector('[data-sid="'+id+'"]');
+  if(!row)return;var box=row.parentNode,f=findItem(id);if(!f||!f.list[f.i].done)return;
+  /* Ziel: hinter alle Zeilen, die schon fertig abgehakt sind (bzw. ganz ans Ende der Zeilen) */
+  var rows=Array.prototype.slice.call(box.querySelectorAll(':scope > .swipe'));
+  var last=rows[rows.length-1];if(last===row)return;
+  var tops=rows.map(function(r){return r.getBoundingClientRect().top});
+  last.after(row);
+  if(reducedMotion())return;
+  rows.forEach(function(r,i){var d=tops[i]-r.getBoundingClientRect().top;if(Math.abs(d)<1)return;
+    r.style.transition='none';r.style.transform='translateY('+d+'px)';if(r===row){r.style.position='relative';r.style.zIndex='1'}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.transition='transform .25s ease-out';r.style.transform='';setTimeout(function(){r.style.transition='';r.style.zIndex='';r.style.position=''},280)})})});
+}
 function deleteItem(id){
   var f=findItem(id);if(!f)return;var L=f.list,i=f.i,it=L.splice(i,1)[0];save();rerender();
   toast('„'+it.name+'“ gelöscht',function(){L.splice(i,0,it);save();rerender()});
@@ -1594,6 +1692,13 @@ document.addEventListener('click',function(e){
   if(detailUI.ing!=null&&!t.closest('#ingEdit'))saveIngEdit();
   if(detailUI.edit&&!t.closest('#fieldEdit'))saveFieldEdit();
   if(detailUI.iopen!=null&&!t.closest('[data-ingdel]')){detailUI.iopen=null;if(t.closest('[data-ingedit]')){rerender();return}rerender()}
+  /* Anleitung (1.3): immer nur ein Feld offen – Tippen außerhalb speichert */
+  if(detailUI.step!=null&&!t.closest('#stepEdit'))saveStepEdit();
+  if(detailUI.stepAdd&&!t.closest('#stepAdd'))addStep(false);
+  if(detailUI.sopen!=null&&!t.closest('[data-stdel]')){detailUI.sopen=null;rerender();if(t.closest('[data-stedit]'))return}
+  if((a=t.closest('[data-stedit]'))){startStepEdit(+a.getAttribute('data-stedit'));return}
+  if((a=t.closest('[data-stdel]'))){deleteStep(+a.getAttribute('data-stdel'));return}
+  if((a=t.closest('[data-fsrem]'))){var fk=a.getAttribute('data-fsrem');form.steps=form.steps.filter(function(x){return x.k!==fk});rerender();return}
   if((a=t.closest('[data-ingedit]'))){startIngEdit(+a.getAttribute('data-ingedit'));return}
   if((a=t.closest('[data-ingdel]'))){deleteIng(+a.getAttribute('data-ingdel'));return}
   if((a=t.closest('[data-dimg]'))){setImg(a.getAttribute('data-dimg'));return}
@@ -1671,8 +1776,15 @@ document.addEventListener('click',function(e){
   else if(act==='adopt')adoptToBase();
   else if(act==='dish-delete')deleteDish(param);
   else if(act==='lib-delete'){var lid=param;setRoute('bibliothek');deleteLib(lid,'aus der Bibliothek gelöscht')}
-  else if(act==='ing-start'){detailUI.ing=null;detailUI.edit=null;detailUI.adding=param;rerender();var ii=document.getElementById('ingIn');if(ii)ii.focus()}
+  else if(act==='ing-start'){detailUI.ing=null;detailUI.edit=null;stepsClose();detailUI.adding=param;rerender();var ii=document.getElementById('ingIn');if(ii)ii.focus()}
   else if(act==='ing-ok')addIngredient();
+  else if(act==='st-start')startStepAdd();
+  else if(act==='st-add-ok')addStep(true);
+  else if(act==='st-ok')saveStepEdit();
+  else if(act==='st-del')deleteStep(detailUI.step);
+  else if(act==='st-up')moveStepBy(-1);
+  else if(act==='st-down')moveStepBy(1);
+  else if(act==='fs-add')fsAdd(null);
   else if(act==='nutri-save')saveNutri();
   else if(act==='lib-edit'){libUI.edit=!libUI.edit;libUI.open=null;rerender()}
   else if(act==='lib-clear'){libUI.q='';rerender()}
@@ -1708,7 +1820,8 @@ function restoreSnap(kind,kw,id,snap){
   save();rerender();
 }
 function sameQty(a,b){return (a==null&&b==null)||(a!=null&&b!=null&&Math.abs(a-b)<1e-9)}
-/* Abweichung vom Grundrezept: nur Zutaten (Name, Menge, Einheit); Vergleich über den Namen, Groß/Klein egal */
+/* Abweichung vom Grundrezept: Zutaten (Name, Menge, Einheit; Vergleich über den Namen, Groß/Klein egal)
+   und ab 1.3 die Anleitung (Position für Position: geändert, neu, gelöscht oder verschoben) */
 function deviations(d){
   var l=libOf(d);if(!l)return null;var out=[],base={},seen={};
   (l.items||[]).forEach(function(it){base[it.name.trim().toLowerCase()]=it});
@@ -1717,8 +1830,15 @@ function deviations(d){
     else if(!sameQty(b.qty,it.qty)||(b.unit||'')!==(it.unit||''))out.push(it.name+': '+(amountTxt(it)||'ohne Menge')+' statt '+(amountTxt(b)||'ohne Menge'));
   });
   (l.items||[]).forEach(function(it){if(!seen[it.name.trim().toLowerCase()])out.push('− '+it.name)});
+  var sd=stepsDiff(stepsOf(d),stepsOf(l));
+  if(sd)out.push('Anleitung: '+sd+(sd===1?' Schritt':' Schritte')+' geändert');
   return out;
 }
+/* ---------- Version 1.3 · US-10: Anleitung (Datenfeld steps: [Text], optional – fehlt = leer → keine Migration, J1) ---------- */
+function stepsOf(o){return o&&Array.isArray(o.steps)?o.steps:[]}
+function normStep(t){return String(t||'').replace(/\s+/g,' ').trim()}
+function stepsDiff(a,b){var n=Math.max(a.length,b.length),c=0;for(var i=0;i<n;i++)if(normStep(a[i])!==normStep(b[i]))c++;return c}
+function stepsCount(n){return n===1?'1 Schritt':n+' Schritte'}
 /* Einkaufsliste folgt einzelnen Zutaten-Änderungen (US-1 AK3); Abgehaktes bleibt unangetastet */
 function shopSub(d,w,it){
   var L=w.items||[],k=itemKey(it),i=L.findIndex(function(s){return !s.done&&itemKey(s)===k&&(s.dishIds||[]).indexOf(d.id)>=0});
@@ -1742,7 +1862,7 @@ function shopChange(d,w,old,nw){
 }
 
 /* ---------- Bearbeiten an Ort und Stelle ---------- */
-function startIngEdit(i){var c=detailCtx();if(!c||c.ro)return;detailUI.ing=i;detailUI.iopen=null;detailUI.adding=null;detailUI.edit=null;detailUI.catTouched=false;rerender();
+function startIngEdit(i){var c=detailCtx();if(!c||c.ro)return;detailUI.ing=i;detailUI.iopen=null;detailUI.adding=null;detailUI.edit=null;detailUI.catTouched=false;stepsClose();rerender();
   var n=document.getElementById('ieQ');if(n){n.focus();try{n.select()}catch(e){}}}
 function saveIngEdit(){
   var i=detailUI.ing;if(i==null)return;
@@ -1764,7 +1884,7 @@ function deleteIng(i){
   save();hintDone();rerender();
   toast(it.name+' gelöscht',function(){restoreSnap(kind,kw,id,snap)});
 }
-function startFieldEdit(f){var c=detailCtx();if(!c||c.ro)return;detailUI.edit=f;detailUI.ing=null;detailUI.adding=null;detailUI.iopen=null;rerender();
+function startFieldEdit(f){var c=detailCtx();if(!c||c.ro)return;detailUI.edit=f;detailUI.ing=null;detailUI.adding=null;detailUI.iopen=null;stepsClose();rerender();
   var el=document.getElementById(f==='name'?'deName':'deTip');if(el){el.focus();var l=el.value.length;try{el.setSelectionRange(l,l)}catch(e){}}}
 function saveFieldEdit(){
   var f=detailUI.edit;if(!f)return;var el=document.getElementById(f==='name'?'deName':'deTip');detailUI.edit=null;
@@ -1781,9 +1901,11 @@ function openImgSheet(){
 function setImg(k){var c=detailCtx();closeSheet();if(!c)return;c.o.bild=k;if(c.kind==='dish')c.o.bildManuell=true;save();hintDone();rerender()}
 function adoptToBase(){
   var c=detailCtx();if(!c||c.kind!=='dish')return;var l=libOf(c.o);if(!l)return;
-  var snap=JSON.stringify(l.items||[]);l.items=JSON.parse(JSON.stringify(c.o.items));l.saved=new Date().toISOString();
+  /* Zutaten und Anleitung zusammen (1.3); Rückgängig stellt beides wieder her */
+  var snap=JSON.stringify({items:l.items||[],steps:l.steps});l.items=JSON.parse(JSON.stringify(c.o.items));
+  var st=stepsOf(c.o).slice();if(st.length)l.steps=st;else delete l.steps;l.saved=new Date().toISOString();
   save();hintDone();rerender();
-  toast('Grundrezept aktualisiert',function(){l.items=JSON.parse(snap);save();rerender()});
+  toast('Grundrezept aktualisiert',function(){var o=JSON.parse(snap);l.items=o.items;if(o.steps)l.steps=o.steps;else delete l.steps;save();rerender()});
 }
 function deleteDish(id){
   var f=findDish(id);if(!f)return;var w=f.week,snapW=JSON.stringify(w),d=f.dish;
@@ -1859,7 +1981,9 @@ function detailScreen(){
     '<p class="small" style="margin:0 4px;font-size:12px;line-height:1.45">'+(isLib?'Änderungen gelten für künftige Einplanungen. Schon eingeplante Gerichte bleiben, wie sie sind.':'Änderungen gelten nur für dieses Gericht in KW '+kwNum(c.w.kw)+' – die Einkaufsliste passt sich an.')+'</p>';
   else h+='<p class="small" style="margin:0 4px;font-size:12px;line-height:1.4">Mengen bleiben gleich – sie gelten für den Einkauf, egal wie viele mitessen.</p>';
   h+='</section>';
-  /* Abweichungs-Karte (US-1) */
+  /* Anleitung (1.3, US-10 · 03 Y/Z/AA) – nach den Zutaten, vor Abweichung und Tipp */
+  h+=stepsSection(o,ed);
+  /* Abweichungs-Karte (US-1, ab 1.3 inkl. Anleitung) */
   var dev=!isLib&&ed?deviations(o):null;
   if(dev&&dev.length)h+='<section class="card" aria-label="Abweichend vom Grundrezept" style="gap:12px"><div class="row" style="align-items:flex-start;gap:12px"><span class="icbox" style="width:40px;height:40px;border-radius:12px">'+svg('biblio',20,'#9C4A32',2)+'</span>'+
     '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p class="label">Abweichend vom Grundrezept</p>'+dev.map(function(t){return '<p class="devl">'+esc(t)+'</p>'}).join('')+'</div></div>'+
@@ -1917,6 +2041,206 @@ document.addEventListener('focusout',function(e){
     else if(detailUI.edit&&!(a&&a.closest&&a.closest('#fieldEdit')))saveFieldEdit();
   },400);
 });
+
+/* ---------- Version 1.3 · US-10: Anleitung im Gericht- und Vorlage-Detail (03 Y/Z/AA) ---------- */
+var STEP_PH='z. B. Kartoffeln würfeln und 25 Min. backen';
+function stepsSection(o,ed){
+  var st=stepsOf(o),n=st.length,h='';
+  if(!ed&&!n)return '';/* vergangene Woche ohne Schritte: Abschnitt ausblenden */
+  h+='<section style="display:flex;flex-direction:column;gap:8px" aria-label="Anleitung"><div class="row" style="justify-content:space-between;align-items:baseline;padding:0 4px"><p class="label">Anleitung</p><span class="small" style="font-size:12px">'+(n?stepsCount(n):'optional')+'</span></div>';
+  h+='<div class="stlist" id="stList">';
+  st.forEach(function(t,i){
+    var nr='<span class="stnum">'+(i+1)+'</span>';
+    if(!ed){h+='<div class="strow ro">'+nr+'<span class="sttxt">'+esc(t)+'</span></div>';return}
+    if(detailUI.step===i){h+=stepEditRow(t,i,n);return}
+    h+='<div class="stsw'+(detailUI.sopen===i?' open':'')+'" data-stswipe="'+i+'" data-stdrop="'+i+'"><button type="button" class="stdel" tabindex="-1" data-stdel="'+i+'">'+svg('trash',20,'#FFFFFF',2.2)+'Löschen</button>'+
+      '<button type="button" class="strow" data-stedit="'+i+'" data-stg="'+i+'" data-stk="d" aria-label="Schritt '+(i+1)+' ändern: '+esc(t)+'">'+nr+'<span class="sttxt">'+esc(t)+'</span><span class="stdt">Hier ablegen</span></button></div>';
+  });
+  if(ed){
+    h+='<div class="stend" data-stdrop="end">Ans Ende</div>';
+    if(detailUI.stepAdd===o.id)h+='<div class="stedit" id="stepAdd"><div class="stg3"><span class="stnum on">'+(n+1)+'</span>'+
+      '<textarea id="stNew" class="fin stta" rows="2" enterkeyhint="next" aria-label="Neuer Schritt '+(n+1)+'" placeholder="'+STEP_PH+'"></textarea>'+
+      '<button type="button" class="okr" aria-label="Schritt hinzufügen" data-act="st-add-ok">'+svg('check',22,'#FFFFFF',2.4)+'</button></div></div>';
+    else h+='<button type="button" class="stadd" data-act="st-start">'+svg('plus',20,'#276B67',2.2)+'Schritt hinzufügen</button>';
+  }
+  h+='</div>';
+  if(ed)h+='<p class="small" style="margin:0 4px;font-size:12px;line-height:1.45">'+(n?'Antippen: ändern · gedrückt halten + ziehen: verschieben · nach links wischen: löschen':'Noch keine Anleitung – kurze Schritte reichen, z. B. „Reis kochen“.')+'</p>';
+  return h+'</section>';
+}
+function stepEditRow(t,i,n){
+  var arrow=function(dir,lbl,dis){return '<button type="button" class="stmv" aria-label="'+lbl+'" data-act="st-'+dir+'"'+(dis?' disabled':'')+'>'+svg(dir==='up'?'up':'down',20,'#276B67',2.2)+'</button>'};
+  return '<div class="stedit" id="stepEdit"><div class="stg2"><span class="stnum on">'+(i+1)+'</span>'+
+    '<textarea id="stIn" class="fin stta" rows="3" enterkeyhint="done" aria-label="Schritt '+(i+1)+'">'+esc(t)+'</textarea></div>'+
+    '<div class="stbtns"><span></span>'+arrow('up','Schritt nach oben',i===0)+arrow('down','Schritt nach unten',i===n-1)+'<span></span>'+
+    '<button type="button" class="iedel" aria-label="Schritt löschen" data-act="st-del">'+svg('trash',20,'#A8352F',2.2)+'</button>'+
+    '<button type="button" class="okr" aria-label="Schritt speichern" data-act="st-ok">'+svg('check',22,'#FFFFFF',2.4)+'</button></div></div>';
+}
+function stepsClose(){detailUI.step=null;detailUI.stepAdd=null;detailUI.sopen=null}
+function focusEnd(id){var el=document.getElementById(id);if(!el)return;el.focus();var l=el.value.length;try{el.setSelectionRange(l,l)}catch(e){}}
+function stepCtx(){var c=detailCtx();if(!c||c.ro)return null;if(!Array.isArray(c.o.steps))c.o.steps=[];return c}
+function setStepsOf(o,arr){if(arr.length)o.steps=arr;else delete o.steps}
+function startStepEdit(i){var c=stepCtx();if(!c)return;detailUI.ing=null;detailUI.edit=null;detailUI.adding=null;detailUI.iopen=null;detailUI.stepAdd=null;detailUI.sopen=null;detailUI.step=i;rerender();focusEnd('stIn')}
+/* Speichern: Enter, Haken, Tippen außerhalb · leer speichern = alter Text bleibt (Löschen nur bewusst) */
+function saveStepEdit(){
+  var i=detailUI.step;if(i==null)return;var el=document.getElementById('stIn');detailUI.step=null;
+  var c=stepCtx();if(!c||!el){rerender();return}var v=normStep(el.value),st=c.o.steps;
+  if(v&&st[i]!=null&&v!==st[i]){st[i]=v;save();hintDone()}
+  setStepsOf(c.o,st);rerender();
+}
+function cancelStepEdit(){detailUI.step=null;rerender()}
+function moveStepBy(dir){
+  var i=detailUI.step;if(i==null)return;var c=stepCtx();if(!c)return;var st=c.o.steps,j=i+dir;if(j<0||j>=st.length)return;
+  var el=document.getElementById('stIn'),v=el?normStep(el.value):'';if(v)st[i]=v;
+  var t=st[i];st[i]=st[j];st[j]=t;detailUI.step=j;save();hintDone();rerender();focusEnd('stIn');
+}
+function deleteStep(i){
+  var c=stepCtx();if(!c)return;var st=c.o.steps;if(st[i]==null)return;
+  var snap=snapOf(c),kind=c.kind,kw=c.w&&c.w.kw,id=c.o.id;
+  stepsClose();st.splice(i,1);setStepsOf(c.o,st);save();hintDone();rerender();
+  toast('Schritt '+(i+1)+' gelöscht',function(){restoreSnap(kind,kw,id,snap)});
+}
+function startStepAdd(){var c=stepCtx();if(!c)return;detailUI.ing=null;detailUI.edit=null;detailUI.adding=null;detailUI.iopen=null;detailUI.step=null;detailUI.sopen=null;detailUI.stepAdd=c.o.id;rerender();focusEnd('stNew')}
+/* Hinzufügen: Feld bleibt offen für den nächsten Schritt (wie H11); keepOpen=false schließt es (Tippen außerhalb, „Fertig“) */
+function addStep(keepOpen){
+  var el=document.getElementById('stNew'),v=el?normStep(el.value):'',c=stepCtx();
+  if(!c||!v){detailUI.stepAdd=null;rerender();return}
+  var snap=snapOf(c),kind=c.kind,kw=c.w&&c.w.kw,id=c.o.id;
+  c.o.steps.push(v);var nr=c.o.steps.length;if(!keepOpen)detailUI.stepAdd=null;
+  save();hintDone();rerender();if(keepOpen)focusEnd('stNew');
+  toast('Schritt '+nr+' hinzugefügt',function(){restoreSnap(kind,kw,id,snap)});
+}
+/* Ziehen: nach unten = hinter das Ziel, nach oben = davor, „end“ = ans Ende (wie J6) */
+function reorderIdx(len,from,target){
+  var order=[];for(var i=0;i<len;i++)order.push(i);
+  if(target==null||target===''||+target===from&&target!=='end')return order;
+  order.splice(from,1);
+  if(target==='end')order.push(from);
+  else{var to=+target,ti=order.indexOf(to);order.splice(from<to?ti+1:ti,0,from)}
+  return order;
+}
+function moveStepTo(from,target){
+  var c=stepCtx();if(!c)return;var st=c.o.steps,ord=reorderIdx(st.length,from,target);
+  var nw=ord.map(function(k){return st[k]});if(nw.join('\n')===st.join('\n'))return;
+  c.o.steps=nw;save();hintDone();
+}
+
+/* ---------- Formular „Neues Gericht“: Anleitung · optional (03 AB) ---------- */
+function formSteps(o){return stepsOf(o).map(function(t){return {k:uid(),text:t}})}
+function formStepsHtml(){
+  var S=form.steps||(form.steps=[]),n=S.filter(function(x){return normStep(x.text)}).length;
+  return '<section style="display:flex;flex-direction:column;gap:10px" aria-label="Anleitung"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="label" style="white-space:nowrap">Anleitung · optional</span><span class="small" style="font-size:12px;text-align:right" id="fsCount">'+(n?stepsCount(n):'kannst du auch später ergänzen')+'</span></div>'+
+    '<div class="stlist" id="fsList">'+S.map(function(x,i){
+      return '<div class="fsrow" data-stdrop="'+i+'"><span class="stnum" data-stg="'+i+'" data-stk="f" aria-hidden="true">'+(i+1)+'</span>'+
+        '<textarea class="fin stta fsta" rows="2" enterkeyhint="next" aria-label="Schritt '+(i+1)+'" placeholder="z. B. Reis kochen und dazu servieren" data-fs="'+x.k+'">'+esc(x.text)+'</textarea>'+
+        '<button type="button" class="ibtn" aria-label="Schritt '+(i+1)+' entfernen" data-fsrem="'+x.k+'">'+svg('x',18,'#5E6A67',2.2)+'</button><span class="stdt">Hier ablegen</span></div>'}).join('')+
+    '<div class="stend" data-stdrop="end">Ans Ende</div>'+
+    '<button type="button" class="stadd" style="justify-content:center" data-act="fs-add">'+svg('plus',20,'#276B67',2.2)+'Schritt hinzufügen</button></div>'+
+    '<p class="small" style="margin:0 4px;font-size:12px;line-height:1.4">Kurze Schritte, einer pro Feld. Gedrückt halten + ziehen: verschieben. Leere Schritte werden beim Speichern weggelassen.</p></section>';
+}
+function fsCountUpdate(){var e=document.getElementById('fsCount');if(!e)return;var n=form.steps.filter(function(x){return normStep(x.text)}).length;e.textContent=n?stepsCount(n):'kannst du auch später ergänzen'}
+function fsFocus(k){var el=document.querySelector('[data-fs="'+k+'"]');if(el){el.focus();var l=el.value.length;try{el.setSelectionRange(l,l)}catch(e){}}}
+function fsAdd(after){var x={k:uid(),text:''};if(after==null)form.steps.push(x);else form.steps.splice(after+1,0,x);rerender();fsFocus(x.k)}
+document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-fs');if(!k||!form)return;var x=form.steps.find(function(s){return s.k===k});if(x){x.text=e.target.value;fsCountUpdate()}});
+document.addEventListener('keydown',function(e){
+  var k=e.target.getAttribute&&e.target.getAttribute('data-fs');
+  if(k&&form&&e.key==='Enter'){e.preventDefault();var i=form.steps.findIndex(function(s){return s.k===k});
+    /* Enter = nächster Schritt; am Ende ein neues Feld (nur wenn das aktuelle nicht leer ist) */
+    if(i<form.steps.length-1)fsFocus(form.steps[i+1].k);else if(normStep(e.target.value))fsAdd(i);else e.target.blur();return}
+  var id=e.target.id;
+  if(id==='stIn'){if(e.key==='Enter'){e.preventDefault();saveStepEdit()}else if(e.key==='Escape'){e.preventDefault();cancelStepEdit()}}
+  else if(id==='stNew'){if(e.key==='Enter'){e.preventDefault();addStep(true)}else if(e.key==='Escape'){e.preventDefault();detailUI.stepAdd=null;rerender()}}
+});
+document.addEventListener('focusout',function(e){
+  var id=e.target.id;if(id!=='stIn'&&id!=='stNew')return;
+  setTimeout(function(){var a=document.activeElement;
+    if(detailUI.step!=null&&!(a&&a.closest&&a.closest('#stepEdit')))saveStepEdit();
+    else if(detailUI.stepAdd&&!(a&&a.closest&&a.closest('#stepAdd')))addStep(false);
+  },400);
+});
+
+/* ---------- Schritte: Wischen + Ziehen (Gesten wie J5: Halten = Ziehen · waagerecht nach links = Wischen · senkrecht = Scrollen · Tippen = bearbeiten) ---------- */
+var sg=null;
+function sgStart(el,x,y,mouse){
+  var kind=el.getAttribute('data-stk'),row=el.closest('[data-stdrop]'),wrap=kind==='d'?el.closest('[data-stswipe]'):null;
+  sg={i:+el.getAttribute('data-stg'),kind:kind,el:el,row:row,wrap:wrap,btn:kind==='d'?el:null,x0:x,y0:y,x:x,y:y,mode:null,mouse:!!mouse,dx:0,base:wrap&&wrap.classList.contains('open')?-84:0,
+    timer:mouse?null:setTimeout(function(){if(sg&&!sg.mode)sdragActivate()},350)};
+}
+function sgMove(x,y,e){
+  if(!sg)return;sg.x=x;sg.y=y;var dx=x-sg.x0,dy=y-sg.y0;
+  if(sg.mode==='drag'){if(e&&e.cancelable)e.preventDefault();sdragMove(x,y);return}
+  if(sg.mode==='swipe'){if(e&&e.cancelable)e.preventDefault();sg.dx=Math.max(-110,Math.min(0,sg.base+dx));sg.btn.style.transition='none';sg.btn.style.transform='translateX('+sg.dx+'px)';return}
+  if(sg.mode==='scroll')return;
+  if(sg.mouse){if(Math.abs(dx)>4||Math.abs(dy)>4){sdragActivate();sdragMove(x,y)}return}
+  /* Formular: die Nummer ist ein Griff (touch-action:none) → Ziehen startet bei der ersten Bewegung (wie Bild in „Woche“, H8) */
+  if(sg.kind==='f'){if(Math.abs(dx)>4||Math.abs(dy)>4){sdragActivate();sdragMove(x,y)}return}
+  if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){clearTimeout(sg.timer);sg.mode='swipe';if(e&&e.cancelable)e.preventDefault()}
+  else if(Math.abs(dy)>8||Math.abs(dx)>8){clearTimeout(sg.timer);sg.mode='scroll'}
+}
+function sgEnd(){
+  if(!sg)return;var s=sg;sg=null;clearTimeout(s.timer);
+  if(s.mode==='drag'){sdragDrop(s);return}
+  if(s.mode==='swipe'){suppressClick=true;setTimeout(function(){suppressClick=false},300);
+    if(detailUI.step!=null)saveStepEdit();if(detailUI.ing!=null)saveIngEdit();if(detailUI.edit)saveFieldEdit();
+    s.btn.style.transition='';s.btn.style.transform='';detailUI.sopen=s.dx<-42?s.i:null;rerender();return}
+}
+function sdragActivate(){
+  if(!sg)return;sg.mode='drag';clearTimeout(sg.timer);
+  var list=sg.row&&sg.row.parentNode;if(!list){sg=null;return}
+  if(sg.kind==='d'&&detailUI.sopen!=null){detailUI.sopen=null;var o=list.querySelector('.stsw.open');if(o)o.classList.remove('open')}
+  if(sg.btn)sg.btn.style.transform='';
+  sg.list=list;list.classList.add('drag');document.body.classList.add('dragging');
+  if(document.activeElement&&document.activeElement.blur&&sg.kind==='f')document.activeElement.blur();
+  var r=sg.row.getBoundingClientRect(),sc=scroller(),off=r.top+r.height/2-sg.y;if(Math.abs(off)>2){if(sc)sc.scrollTop+=off;else window.scrollBy(0,off)}
+  r=sg.row.getBoundingClientRect();
+  var g=sg.row.cloneNode(true);g.classList.add('stghost');g.removeAttribute('data-stdrop');g.classList.remove('open');
+  g.querySelectorAll('[data-stdrop],[data-stg],[data-fs],[data-stedit]').forEach(function(x){x.removeAttribute('data-stdrop');x.removeAttribute('data-stg');x.removeAttribute('data-fs');x.removeAttribute('data-stedit')});
+  var src=sg.row.querySelectorAll('textarea'),dst=g.querySelectorAll('textarea');for(var q=0;q<src.length;q++)dst[q].value=src[q].value;
+  g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';
+  sg.gx=sg.x-r.left;sg.gy=sg.y-r.top;sg.ghost=g;document.body.appendChild(g);
+  sg.row.classList.add('lifted');sg.over=null;
+  try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}
+  sdragScroll();
+}
+function sdragMove(x,y){
+  if(!sg||!sg.ghost)return;sg.x=x;sg.y=y;
+  sg.ghost.style.left=(x-sg.gx)+'px';sg.ghost.style.top=(y-sg.gy)+'px';
+  var el=document.elementFromPoint(x,y),z=el&&el.closest('[data-stdrop]');
+  if(z&&(z===sg.row||z.parentNode!==sg.list))z=null;
+  /* in der 8-pt-Lücke zwischen zwei Karten: letztes Ziel bleibt aktiv */
+  if(!z&&sg.over&&!(el&&el.closest('[data-stdrop]'))){var lr=sg.list.getBoundingClientRect();if(y>=lr.top&&y<=lr.bottom&&x>=lr.left&&x<=lr.right)z=sg.over}
+  if(sg.over!==z){if(sg.over)sg.over.classList.remove('over');if(z)z.classList.add('over');sg.over=z;sdragNumbers()}
+}
+/* Nummern zeigen schon beim Ziehen die neue Position */
+function sdragNumbers(){
+  var rows=Array.prototype.slice.call(sg.list.querySelectorAll(':scope > [data-stdrop]')).filter(function(r){return r.getAttribute('data-stdrop')!=='end'});
+  var ord=reorderIdx(rows.length,sg.i,sg.over?sg.over.getAttribute('data-stdrop'):null);
+  rows.forEach(function(r,k){var n=r.querySelector('.stnum');if(n)n.textContent=ord.indexOf(k)+1});
+  var gn=sg.ghost.querySelector('.stnum');if(gn)gn.textContent=ord.indexOf(sg.i)+1;
+}
+function sdragScroll(){
+  if(!sg||sg.mode!=='drag')return;
+  var sc=scroller(),h=sc?sc.getBoundingClientRect():{top:0,bottom:window.innerHeight};
+  var v=sg.y<h.top+90?-10:sg.y>h.bottom-140?10:0;
+  if(v){if(sc)sc.scrollTop+=v;else window.scrollBy(0,v);sdragMove(sg.x,sg.y)}
+  requestAnimationFrame(sdragScroll);
+}
+function sdragDrop(s){
+  suppressClick=true;setTimeout(function(){suppressClick=false},350);
+  if(s.ghost)s.ghost.remove();document.body.classList.remove('dragging');if(s.list)s.list.classList.remove('drag');
+  var t=s.over&&s.over.getAttribute('data-stdrop');
+  if(s.kind==='d'){if(t!=null)moveStepTo(s.i,t);rerender();return}
+  if(t!=null&&form){var ord=reorderIdx(form.steps.length,s.i,t),S=form.steps;form.steps=ord.map(function(k){return S[k]})}
+  rerender();
+}
+function sgBlocked(el){return el.getAttribute('data-stk')==='d'&&(detailUI.step!=null||!!detailUI.stepAdd)}/* offenes Schritt-Feld: erst speichern (Tippen außerhalb) */
+document.addEventListener('touchstart',function(e){var el=e.target.closest('[data-stg]');if(!el||e.touches.length>1||sg||sgBlocked(el))return;var t=e.touches[0];sgStart(el,t.clientX,t.clientY,false)},{passive:true});
+document.addEventListener('touchmove',function(e){if(!sg)return;var t=e.touches[0];sgMove(t.clientX,t.clientY,e)},{passive:false});
+document.addEventListener('touchend',function(){if(sg)sgEnd()});
+document.addEventListener('touchcancel',function(){if(!sg)return;var s=sg;if(s.mode==='drag'){s.over=null;sg=null;sdragDrop(s)}else{sg=null;clearTimeout(s.timer);if(s.btn)s.btn.style.transform=''}});
+document.addEventListener('mousedown',function(e){if(e.button!==0||sg)return;var el=e.target.closest('[data-stg]');if(!el||sgBlocked(el))return;e.preventDefault();sgStart(el,e.clientX,e.clientY,true)});
+document.addEventListener('mousemove',function(e){if(sg&&sg.mouse)sgMove(e.clientX,e.clientY,null)});
+document.addEventListener('mouseup',function(){if(sg&&sg.mouse)sgEnd()});
+document.addEventListener('contextmenu',function(e){if(e.target.closest('[data-stg]'))e.preventDefault()});
 
 /* ---------- Version 1.2 · Paket 2: Einkauf sortieren, verwalten & teilen (US-6, US-7 · 03 V10.1, Artboards O/P/Q/R) ---------- */
 /* „geteilt“: Woche.shared = [Kategorie-IDs] (optional, fehlt = nichts geteilt → keine Migration, Datenversion bleibt 3) */
@@ -2095,11 +2419,11 @@ function calcGoal(p){
 function goal(){var p=prof();if(p&&p.manual)return p.manual;var c=calcGoal(p);return c?{kcal:c.kcal,p:c.p,f:c.f,k:c.k}:GOAL_STD}
 function goalSrc(){var p=prof();if(p&&p.manual)return 'hand';return calcGoal(p)?'calc':'std'}
 
-function avatarHtml(size){
+function avatarHtml(size,iconSize){
   var ph=photo(),n=profName();
   if(ph)return '<img class="avimg" src="'+ph+'" alt="" width="'+size+'" height="'+size+'">';
-  if(n)return '<span class="avlet" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.42)+'px">'+esc(n.charAt(0).toUpperCase())+'</span>';
-  return '<span class="avnone" style="width:'+size+'px;height:'+size+'px">'+svg('person',Math.round(size*0.5),'#9C4A32',2)+'</span>';
+  if(n)return '<span class="avlet" style="width:'+size+'px;height:'+size+'px;font-size:'+(size===58?24:Math.round(size*0.42))+'px">'+esc(n.charAt(0).toUpperCase())+'</span>';
+  return '<span class="avnone" style="width:'+size+'px;height:'+size+'px">'+svg('person',iconSize||Math.round(size*0.5),'#9C4A32',2)+'</span>';
 }
 function fmtNum(v){return v==null?'':fmt(v)}
 function profRow(lbl,field,unit,mode,ph){
