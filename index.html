@@ -450,6 +450,79 @@ select.ein{text-align:left}
 .fsta{border:1.5px solid var(--linie)}
 .fsta:placeholder-shown{border-color:var(--teal)}
 .fsta:focus{border-color:var(--teal)}
+/* ---------- 2.0 · Paket 1 (M11): Backup & Barcode ---------- */
+.itile{width:40px;height:40px;border-radius:12px;background:var(--peach);display:flex;align-items:center;justify-content:center;flex:none}
+.itile.w{background:#fff}
+.bkcard{background:#fff;border:1px solid var(--linie);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.bkrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.bkst{font-size:13px;color:var(--grau);display:flex;align-items:center;gap:5px}
+.bkst.bk-warn{color:var(--terra-t);font-weight:700}.bkst.bk-ok{color:var(--gruen);font-weight:700}
+.bkrem{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;min-height:44px;border-radius:999px;background:var(--ablage);padding-left:12px}
+.bkremb{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:44px;border:none;background:transparent;padding:0;text-align:left;color:var(--anth)}
+.bkremt{font-size:13px;line-height:1.3}
+.bkremg{font-size:13px;font-weight:800;color:var(--terra-dk);white-space:nowrap}
+.bkremx{width:40px;height:44px;border:none;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.bkcmp{background:#fff;border:1px solid var(--linie);border-radius:16px;padding:0 14px}
+.bkcr{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;align-items:center;min-height:44px;border-top:1px solid var(--seg);font-size:14px;gap:4px}
+.bkcr b{font-weight:800;text-align:right}.bkcj{text-align:right;color:var(--grau)}
+.bkch{border-top:none;min-height:34px;padding-top:6px}
+.bkold{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;font-size:13px;color:var(--terra-t);line-height:1.45}
+.bkwarn{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;background:var(--rot-h);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}
+.bkwarn b{color:var(--rot);font-size:15px}
+.btn.bkred{background:var(--rot)}
+.bkerr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:6px 4px 4px}
+.bkerri{width:56px;height:56px;border-radius:50%;background:var(--rot-h);display:flex;align-items:center;justify-content:center}
+.bkerrt{font-family:var(--f-title);font-weight:700;font-size:20px;line-height:1.3}
+.bkok{display:flex;align-items:center;gap:6px;color:var(--gruen);font-weight:700;font-size:14px}
+.tbar{position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.tbar::after{content:'';position:absolute;inset:0;background:var(--peach);transform-origin:left;animation:inherit;animation-name:tbar;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes tbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.toast{position:fixed}
+/* Nährwert-Sheet (03 AI–AM) */
+.orhand{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.orhand span{height:1px;background:var(--linie)}
+.orhand b{font-family:var(--f-label);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grau)}
+.nfield .nin input{font-weight:700}
+.nfield.mk-ok .nin{background:var(--ablage)}
+.nfield.mk-miss .nin{border-style:dashed;border-color:var(--terra)}
+.nfield.chg .nin{border-color:var(--teal)}
+.nfield.bad .nin{border-color:var(--rot);border-style:solid}
+.fmkrow{min-height:16px;display:flex;align-items:center}
+.fmk{font-size:11px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.fmk-ok{color:var(--terra-dk)}.fmk-ok i{width:7px;height:7px;border-radius:50%;background:var(--terra)}
+.fmk-miss{color:var(--terra-t)}
+.sheet>*{flex-shrink:0}
+.obox,.lbox{display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:12px;align-items:center;background:var(--ablage);border-radius:14px;padding:12px}
+.lbox{grid-template-columns:40px minmax(0,1fr) auto}
+.oboxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.oboxn{font-family:var(--f-title);font-weight:700;font-size:16px;line-height:1.3}
+.obtn{width:44px;height:44px;border-radius:50%;border:none;background:#fff;display:flex;align-items:center;justify-content:center}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--spur);border-top-color:var(--teal);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bcpart{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;font-size:13px;font-weight:700;color:var(--terra-t);line-height:1.45}
+.sbox{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;background:var(--seg);border-radius:14px;padding:12px}
+.bcnum{display:flex;flex-direction:column;gap:6px}
+.bcnr{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px}
+.bcnr input{width:100%;min-height:48px;border:1.5px solid var(--teal);border-radius:12px;padding:0 12px;font-family:var(--f-text);font-size:17px;font-weight:700;letter-spacing:.04em;color:var(--anth);background:#fff;outline:none}
+.bcnr input[aria-invalid="true"]{border-color:var(--rot)}
+.bcsearch{min-height:48px;border:none;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.bcerr{display:flex;align-items:center;gap:6px;color:var(--rot);font-size:13px;font-weight:700}
+/* Kamera (03 AJ) */
+.cam{position:fixed;inset:0;z-index:40;background:#141A19;overflow:hidden}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camframe{position:absolute;left:50%;top:50%;width:min(320px,calc(100% - 40px));height:180px;transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 0 0 2000px rgba(20,26,25,0.62)}
+.camframe i{position:absolute;width:34px;height:34px;border:0 solid #fff}
+.camframe .c1{left:0;top:0;border-width:4px 0 0 4px;border-top-left-radius:22px}.camframe .c2{right:0;top:0;border-width:4px 4px 0 0;border-top-right-radius:22px}
+.camframe .c3{left:0;bottom:0;border-width:0 0 4px 4px;border-bottom-left-radius:22px}.camframe .c4{right:0;bottom:0;border-width:0 4px 4px 0;border-bottom-right-radius:22px}
+.camframe b{position:absolute;left:24px;right:24px;top:89px;height:2px;border-radius:2px;background:var(--peach)}
+.camx{position:absolute;left:16px;top:calc(var(--sat) + 16px);min-height:44px;padding:0 16px 0 10px;border:none;border-radius:999px;background:rgba(255,255,255,0.18);color:#fff;display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+.camt1,.camt2{position:absolute;left:20px;right:20px;text-align:center;color:#fff}
+.camt1{top:calc(50% - 90px - 48px);font-family:var(--f-title);font-weight:700;font-size:18px}
+.camt2{top:calc(50% + 90px + 18px);font-size:14px}
+.camfoot{position:absolute;left:20px;right:20px;bottom:calc(var(--sab) + 28px);display:flex;flex-direction:column;gap:10px}
+.camfoot p{text-align:center;font-size:12px;color:#fff}
+.btn.camnum{background:#fff;color:var(--anth);min-height:52px}
+.preview .cam{position:absolute}
 </style>
 </head>
 <body>
@@ -461,7 +534,7 @@ select.ein{text-align:left}
 <script>
 (function(){
 'use strict';
-var APP_VERSION='1.3.0';
+var APP_VERSION='2.0.0-beta (M11)';
 var DATA_VERSION=3;
 var KEY='mealprep_data';
 var PREVIEW=document.documentElement.classList.contains('preview')||!!window.__MEALPREP_PREVIEW;
@@ -521,10 +594,10 @@ var MIGRATIONS={
     return d;
   }
 };
-function migrate(d){
+function migrate(d,dry){
   if(typeof d.v!=='number')d.v=1;
   while(d.v<DATA_VERSION){
-    ls.set(KEY+'_backup_v'+d.v,JSON.stringify(d));
+    if(!dry)ls.set(KEY+'_backup_v'+d.v,JSON.stringify(d));/* dry = nur prüfen (Backup-Vorschau, M11) */
     var step=MIGRATIONS[d.v];
     if(!step)throw new Error('Keine Migration von Version '+d.v);
     d=step(d);d.v++;
@@ -772,6 +845,13 @@ var I={
   image:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
   share:'<path d="M12 14V4M8 8l4-4 4 4"/><path d="M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/>',
   person:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/>',camera:'<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  archive:'<rect x="4" y="5" width="16" height="5" rx="1.5"/><path d="M5.5 10v8a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-8M10 14h4"/>',
+  boxout:'<path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',boxin:'<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',file:'<path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M14 3.5V8h4"/>',
+  barcode:'<path d="M3.5 7V5.5a2 2 0 0 1 2-2H7M17 3.5h1.5a2 2 0 0 1 2 2V7M20.5 17v1.5a2 2 0 0 1-2 2H17M7 20.5H5.5a2 2 0 0 1-2-2V17M7.5 8v8M10.5 8v8M13.5 8v8M16.5 8v8"/>',
+  keyboard:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
+  wifioff:'<path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 4.4-2.4M14.6 10.2A10 10 0 0 1 19 12.6M2 9a15 15 0 0 1 4.2-2.7M10.8 5.6A15 15 0 0 1 22 9M12 20h.01"/>',
+  camoff:'<path d="M3 3l18 18"/><path d="M9 5h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v8.3M17.5 19h-12A1.5 1.5 0 0 1 4 17.5v-9A1.5 1.5 0 0 1 5.5 7h1"/><path d="M10 10.3a3.2 3.2 0 0 0 4.4 4.4"/>',
   dots:'<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>'
 };
 function svg(name,size,color,w){return '<svg width="'+(size||24)+'" height="'+(size||24)+'" viewBox="0 0 24 24" fill="none" stroke="'+(color||'currentColor')+'" stroke-width="'+(w||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none">'+I[name]+'</svg>'}
@@ -914,6 +994,8 @@ var SCREENS={
         (past?'':'<button type="button" class="btn" data-addday="'+key+'|'+sd+'">'+svg('plus',20,'#FFFFFF',2.4)+'Gericht hinzufügen</button>');
     }
     html+='</section>';
+    /* Backup-Erinnerung (2.0, US-11 AK5 · 03 AD) */
+    html+=backupReminder();
     /* Nährwerte der Woche (1.2, US-5) */
     html+=weekNutriCard(key,dishes);
     if(!dishes.length)return html;
@@ -1175,12 +1257,13 @@ function addQuick(){
 
 /* ---------- Toast ---------- */
 var toastT;
-function toast(text,undoFn,label){
+function toast(text,undoFn,label,ms){
   var r=document.getElementById('root'),old=document.getElementById('toast');if(old)old.remove();
   var t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');
-  t.innerHTML='<span>'+esc(text)+'</span>'+(undoFn?'<button type="button">'+(label||'Rückgängig')+'</button>':'');
-  if(undoFn)t.querySelector('button').onclick=function(){undoFn();t.remove()};
-  r.appendChild(t);clearTimeout(toastT);toastT=setTimeout(function(){t.remove()},undoFn?5000:3000);
+  var dur=ms||(undoFn?5000:3000);
+  t.innerHTML='<span>'+esc(text)+'</span>'+(undoFn?'<button type="button">'+(label||'Rückgängig')+'</button>':'')+(ms?'<i class="tbar" style="animation-duration:'+dur+'ms"></i>':'');
+  if(undoFn)t.querySelector('button').onclick=function(){t.remove();undoFn()};
+  r.appendChild(t);clearTimeout(toastT);toastT=setTimeout(function(){t.remove()},dur);
 }
 
 /* ---------- Gericht-Bilder (V2, 6 Arten, ohne Hintergrund) ---------- */
@@ -1365,20 +1448,27 @@ function formDelete(){
 /* ---------- Nährwert nachtragen (G7, Artboard K) ---------- */
 function isOwnNutri(name){var c=(DB.nutrition||{})[String(name).toLowerCase().trim()];return !!(c&&c.src==='eigen')}
 var nutriUI=null;
-function openNutriSheet(name,unit,err){
-  if(nutriUI&&nutriUI.name===name&&document.querySelector('[data-nv]'))nutriRead();
+function openNutriSheet(name,unit,err,keep){
+  if(!keep&&nutriUI&&nutriUI.name===name&&document.querySelector('[data-nv]'))nutriRead();/* keep = Werte schon in nutriUI (Barcode) */
   var e=nutriEntry(name),key=String(name).toLowerCase().trim(),own=DB.nutrition[key];
   var need=['Stk','EL','TL','Pck','Bund','Dose','Zehe'].indexOf(unit)>=0?unit:null;
-  if(!nutriUI||nutriUI.name!==name)nutriUI={name:name,unit:unit,v:{
+  if(!nutriUI||nutriUI.name!==name)nutriUI={name:name,unit:unit,bc:null,mark:{},chg:{},ean:null,num:'',numErr:false,v:{
     kcal:own?own.kcal:(e?e.kcal:''),p:own?own.p:(e?e.p:''),f:own?own.f:(e?e.f:''),k:own?own.k:(e?e.k:''),
     unitG:JSON.parse(JSON.stringify((own&&own.unitG)||(e&&e.unitG)||{}))}};
-  var V=nutriUI.v,bad=err&&err.fields||{};
-  function fld(k,l,u){return '<label class="nfield'+(bad[k]?' bad':'')+'"><span>'+l+'</span><span class="nin"><input type="text" inputmode="decimal" placeholder="z. B. 320" value="'+esc(V[k]===''||V[k]==null?'':fmt(V[k]))+'" data-nv="'+k+'"><em>'+u+'</em></span></label>'}
+  var V=nutriUI.v,bad=err&&err.fields||{},M=nutriUI.mark||{},C=nutriUI.chg||{};
+  /* Felder: Label-Zeile „Label | Markierung“ (03 AI/AK/AL), Eingabe 17 px */
+  /* Markierung als eigene Zeile unter dem Feld (M9): „KOHLENHYDRATE“ + „übernommen“ passen in der halben Breite nicht nebeneinander */
+  var anyMark=Object.keys(M).length||Object.keys(C).length;
+  function fld(k,l,u){var m=M[k];return '<label class="nfield'+(bad[k]?' bad':'')+(m==='ok'?' mk-ok':m==='miss'?' mk-miss':C[k]?' chg':'')+'"><span class="label" style="font-size:10px">'+l+'</span><span class="nin"><input type="text" inputmode="decimal" placeholder="z. B. 320" value="'+esc(V[k]===''||V[k]==null?'':fmt(V[k]))+'" data-nv="'+k+'"><em>'+u+'</em></span>'+(anyMark?'<span class="fmkrow">'+fieldMark(m)+'</span>':'')+'</label>'}
   var units=['Stk','EL'];if(need&&units.indexOf(need)<0)units.push(need);
   var ug=units.map(function(u){var req=u===need;return '<label class="nug'+(bad['u_'+u]?' bad':'')+'"><span class="nugl">1 '+u+' =</span><span class="nin"><input type="text" inputmode="decimal" placeholder="z. B. 120" value="'+esc(V.unitG[u]==null?'':fmt(V.unitG[u]))+'" data-nu="'+u+'"><em>g</em></span>'+
     '<span class="nugh'+(req?' req':'')+'">'+(req?'Pflicht':'optional')+'</span></label>'}).join('')+
     (need?'<p class="small" style="font-size:12px;color:var(--terra-t)">Pflicht, weil die Menge in '+need+' angegeben ist.</p>':'');
-  openSheet('Nährwert nachtragen','<p style="font-size:15px;margin-top:-6px"><b>'+esc(name)+'</b> · Werte pro 100 g – stehen meist auf der Packung.</p>'+
+  var savedEan=nutriUI.ean||(own&&own.ean);
+  openSheet('Nährwert nachtragen','<div style="display:flex;flex-direction:column;gap:2px;margin-top:-6px"><p style="font-size:15px"><b>'+esc(name)+'</b> · Werte pro 100 g – stehen meist auf der Packung.</p>'+
+    (savedEan?'<p class="small" style="font-size:12px">Barcode '+esc(savedEan)+'</p>':'')+'</div>'+
+    bcArea()+
+    '<div class="orhand" aria-hidden="true"><span></span><b>oder von Hand</b><span></span></div>'+
     (err?'<div class="err" role="alert">'+svg('warn',18,'#A8352F',2)+'<span>'+esc(err.msg)+'</span></div>':'')+
     '<div class="ngrid2">'+fld('kcal','Kalorien','kcal')+fld('p','Protein','g')+fld('f','Fett','g')+fld('k','Kohlenhydrate','g')+'</div>'+
     '<div class="card" style="padding:12px 14px;gap:8px;border-radius:16px"><p class="label" style="font-size:11px">Gramm pro Stück / EL</p>'+ug+'</div>'+
@@ -1390,12 +1480,13 @@ function nutriRead(){
   document.querySelectorAll('[data-nu]').forEach(function(i){var u=i.getAttribute('data-nu'),n=num(i.value);if(n==null)delete nutriUI.v.unitG[u];else nutriUI.v.unitG[u]=n});
 }
 function saveNutri(){
-  nutriRead();var V=nutriUI.v,bad={},need=['Stk','EL','TL','Pck','Bund','Dose','Zehe'].indexOf(nutriUI.unit)>=0?nutriUI.unit:null;
+  closeCam();nutriRead();var V=nutriUI.v,bad={},need=['Stk','EL','TL','Pck','Bund','Dose','Zehe'].indexOf(nutriUI.unit)>=0?nutriUI.unit:null;
   ['kcal','p','f','k'].forEach(function(k){if(V[k]==null||V[k]===''||isNaN(V[k])||V[k]<0)bad[k]=1});
   if(Object.keys(bad).length)return openNutriSheet(nutriUI.name,nutriUI.unit,{msg:'Bitte alle vier Werte eintragen.',fields:bad});
   if(need&&!(V.unitG[need]>0)){bad['u_'+need]=1;return openNutriSheet(nutriUI.name,nutriUI.unit,{msg:'Bitte eintragen, wie viel Gramm 1 '+need+' wiegt.',fields:bad})}
   var name=nutriUI.name;
-  DB.nutrition[name.toLowerCase().trim()]={name:name,kcal:V.kcal,p:V.p,f:V.f,k:V.k,unitG:V.unitG,src:'eigen'};
+  var nk=name.toLowerCase().trim(),old=DB.nutrition[nk],ean=nutriUI.ean||(old&&old.ean)||null;/* Barcode-Nummer bleibt, bis neu gescannt wird (M8) */
+  DB.nutrition[nk]={name:name,kcal:V.kcal,p:V.p,f:V.f,k:V.k,unitG:V.unitG,src:'eigen'};if(ean)DB.nutrition[nk].ean=ean;
   nutriUI=null;save();closeSheet();
   if(route==='form'){form.items.forEach(function(it){formUpdateRow(it)});formUpdateNut()}else rerender();
   toast(name+' gespeichert · Nährwerte neu berechnet');
@@ -2467,7 +2558,8 @@ function profileScreen(){
       '<div style="height:1px;background:var(--seg);margin:4px 0"></div>'+
       '<p style="font-weight:700;font-size:15px">Ziel</p>'+segRow('data-pgoal',[['lose','abnehmen'],['keep','halten'],['gain','aufbauen']],p.goal||'keep')+'<p class="small">'+GOALS[p.goal||'keep'][2]+'</p></div></section>'+
     '<section class="card" id="goalCard" aria-label="Dein Tagesziel" style="gap:12px">'+goalCardHtml()+'</section>'+
-    '<p class="small row" style="gap:8px;align-items:flex-start;padding:0 4px">'+svg('lock',16,'#5E6A67',2)+'<span>Deine Daten bleiben nur auf diesem iPhone. Änderungen werden sofort gespeichert.</span></p>'+
+    backupCardHtml()+
+    '<p class="small row" style="gap:8px;align-items:flex-start;padding:0 4px">'+svg('lock',16,'#5E6A67',2)+'<span>Deine Daten bleiben nur auf diesem iPhone. Das Backup verlässt es nur, wenn du die Datei selbst weitergibst.</span></p>'+
     (profEmpty()?'':'<button type="button" class="btn delb2" data-act="prof-delete">'+svg('trash',18,'#A8352F',2)+'Profil löschen</button>');
 }
 /* Eingaben: sofort speichern, Tagesziel live neu rechnen (ohne Neuaufbau, damit die Tastatur offen bleibt) */
@@ -2542,6 +2634,374 @@ function weekNutriCard(key,dishes){
         '<div class="bar" style="height:8px"><div style="height:8px;width:'+Math.min(100,pc)+'%;background:'+(ov?'#A8352F':m[5])+'"></div></div></div>'}).join('')+'</div>';
   return h+foot+'</section>';
 }
+
+/* =====================================================================
+   Version 2.0 · Paket 1 (M11): Backup & Barcode – US-11, US-12, US-13 (03 V12, AC–AM)
+   ===================================================================== */
+/* Eigene Speicherplätze – nicht in den Daten, nicht im Backup (M1) */
+var BK_LAST='mealprep_backup_last';     /* {at: ISO, restored: ja/nein} */
+var BK_SNOOZE='mealprep_backup_snooze'; /* ms – Erinnerung ausgeblendet bis */
+var BK_PREV='mealprep_restore_prev';    /* Stand vor dem Wiederherstellen (max. 7 Tage) */
+var BK_DAYS=30,SNOOZE_DAYS=7,PREV_DAYS=7;
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}delete memStore[k]}
+/* Schreiben mit Rückmeldung: false, wenn der Speicher voll ist */
+function strictSet(k,v){
+  try{localStorage.setItem(k,v);return true}
+  catch(e){if(/quota/i.test(e.name||'')||e.code===22||e.code===1014)return false;memStore[k]=v;return true}
+}
+function pad2(n){return (n<10?'0':'')+n}
+function fmtD(iso){var d=new Date(iso);return isNaN(d)?'–':pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear()}
+function fmtDT(iso){var d=new Date(iso);return fmtD(iso)+', '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function dayStart(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
+function daysAgo(iso){return Math.round((dayStart(new Date())-dayStart(iso))/864e5)}
+function agoTxt(n){return n<=0?'heute':n===1?'vor 1 Tag':'vor '+n+' Tagen'}
+function bkLast(){try{var v=JSON.parse(ls.get(BK_LAST)||'null');return v&&v.at&&!isNaN(new Date(v.at))?v:null}catch(e){return null}}
+function hasAnyDish(){if(DB.library&&DB.library.length)return true;for(var k in DB.weeks)if((DB.weeks[k].dishes||[]).length)return true;return false}
+function bkDue(){
+  var l=bkLast(),sn=+(ls.get(BK_SNOOZE)||0);
+  if(sn&&Date.now()<sn)return null;
+  if(!l)return hasAnyDish()?{none:true}:null;
+  var n=daysAgo(l.at);return n>BK_DAYS?{days:n}:null;
+}
+function bkPrev(){
+  try{var p=JSON.parse(ls.get(BK_PREV)||'null');if(!p||!p.at)return null;
+    if(Date.now()-new Date(p.at).getTime()>PREV_DAYS*864e5){lsDel(BK_PREV);return null}return p}catch(e){lsDel(BK_PREV);return null}
+}
+function dataStats(d){
+  var w=d&&d.weeks||{},keys=Object.keys(w),dishes=0;keys.forEach(function(k){dishes+=((w[k]&&w[k].dishes)||[]).length});
+  return {weeks:keys.length,dishes:dishes,lib:((d&&d.library)||[]).length,nut:Object.keys((d&&d.nutrition)||{}).length};
+}
+
+/* ---------- AD · Erinnerung in der Übersicht ---------- */
+function backupReminder(){
+  var due=bkDue();if(!due)return '';
+  return '<div class="bkrem" role="status"><button type="button" class="bkremb" data-act="bk-go">'+svg('clock',16,'#9C4A32',2.2)+
+    '<span class="bkremt">'+(due.none?'Noch kein Backup':'Letztes Backup vor '+due.days+' Tagen')+'</span><span class="bkremg">Zum Backup ›</span></button>'+
+    '<button type="button" class="bkremx" aria-label="Erinnerung 7 Tage ausblenden" data-act="bk-snooze">'+svg('x',14,'#5E6A67',2.4)+'</button></div>';
+}
+function bkGo(){setRoute('profil');var c=document.getElementById('backupCard');if(c)c.scrollIntoView({block:'start'})}
+function bkSnooze(){ls.set(BK_SNOOZE,String(Date.now()+SNOOZE_DAYS*864e5));rerender();toast('Erinnerung kommt in 7 Tagen wieder')}
+
+/* ---------- AC / AH · Karte „Daten & Backup“ im Profil ---------- */
+var bkJustNow=false;
+function backupCardHtml(){
+  var l=bkLast(),st;
+  if(!l)st='<span class="bkst bk-warn">'+svg('clock',14,'#A9533A',2.2)+'Noch kein Backup</span>';
+  else{var n=daysAgo(l.at),old=n>BK_DAYS;
+    if(l.restored)st='<span class="bkst'+(old?' bk-warn':'')+'">'+(old?svg('clock',14,'#A9533A',2.2):'')+fmtD(l.at)+' · Datum des eingespielten Backups</span>';
+    else if(n<=0&&bkJustNow)st='<span class="bkst bk-ok">'+svg('check',14,'#3A7531',2.6)+'Heute, '+fmtD(l.at)+'</span>';
+    else st='<span class="bkst'+(old?' bk-warn':'')+'">'+(old?svg('clock',14,'#A9533A',2.2):'')+fmtD(l.at)+' · '+agoTxt(n)+'</span>';}
+  var p=bkPrev();
+  return '<section id="backupCard" aria-label="Daten und Backup" style="display:flex;flex-direction:column;gap:8px;scroll-margin-top:16px"><p class="label" style="padding:0 4px">Daten &amp; Backup</p>'+
+    '<div class="bkcard"><div class="bkrow"><span class="itile">'+svg('archive',20,'#9C4A32',2)+'</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:700;font-size:15px">Letztes Backup</span>'+st+'</span></div>'+
+    '<p class="small" style="line-height:1.45">Eine Datei mit allem: Wochen, Gerichte mit Anleitung, Einkauf, Bibliothek, eigene Nährwerte, Profil und Profilbild.</p>'+
+    '<button type="button" class="btn" style="min-height:52px" data-act="bk-create">'+svg('boxout',20,'#FFFFFF',2.2)+'Backup erstellen</button>'+
+    '<button type="button" class="btn sec" style="min-height:44px;font-family:var(--f-text);font-size:15px" data-act="bk-restore">'+svg('boxin',18,'#276B67',2.2)+'Backup wiederherstellen</button>'+
+    '<p class="small" style="font-size:12px;line-height:1.5">Wohin die Datei kommt, wählst du im iPhone-Menü – z. B. „In Dateien sichern“ (iCloud Drive) oder AirDrop.</p>'+
+    (p?'<div style="height:1px;background:var(--seg)"></div><div class="bkrow"><span class="itile">'+svg('undo',20,'#9C4A32',2)+'</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:700;font-size:15px">Stand vor dem Wiederherstellen</span><span class="small">gesichert am '+fmtDT(p.at)+'</span></span></div>'+
+      '<button type="button" class="btn sec" style="min-height:44px;font-family:var(--f-text);font-size:15px" data-act="bk-prev">'+svg('undo',18,'#276B67',2.2)+'Zurückholen</button>'+
+      '<p class="small" style="font-size:12px">Bleibt bis zum nächsten Wiederherstellen, höchstens 7 Tage.</p>':'')+
+    '</div></section>';
+}
+
+/* ---------- AE · Backup erstellen ---------- */
+function backupPayload(){
+  /* Nur die Daten + Profilbild; ohne App-Flags (Hinweis, Erinnerung, letztes Backup), ohne Sicherungen, ohne Zugangscode (AK6) */
+  return {app:'MealPrep',art:'backup',appVersion:APP_VERSION,datenVersion:DB.v,erstellt:new Date().toISOString(),daten:DB,profilbild:photo()||''};
+}
+function backupName(d){return 'MealPrep-Backup-'+d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'.json'}
+function backupDone(how){
+  ls.set(BK_LAST,JSON.stringify({at:new Date().toISOString(),restored:false}));lsDel(BK_SNOOZE);bkJustNow=true;
+  rerender();toast(how==='download'?'✓ Backup heruntergeladen':'✓ Backup erstellt');
+}
+function downloadFile(blob,name){
+  var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
+function createBackup(){
+  var str=JSON.stringify(backupPayload()),name=backupName(new Date()),blob=new Blob([str],{type:'application/json'});
+  var file=null;try{file=new File([blob],name,{type:'application/json'})}catch(e){}
+  var can=false;try{can=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  if(!can){downloadFile(blob,name);backupDone('download');return}
+  navigator.share({files:[file],title:name}).then(function(){backupDone('share')},function(err){
+    if(err&&err.name==='AbortError')return;/* Abbrechen im Teilen-Menü: nichts ändert sich (AK3) */
+    downloadFile(blob,name);backupDone('download');
+  });
+}
+
+/* ---------- AF / AG / AH · Backup wiederherstellen ---------- */
+var restoreUI=null;
+function restoreInput(){
+  var i=document.getElementById('restoreIn');
+  if(!i){i=document.createElement('input');i.type='file';i.id='restoreIn';i.style.display='none';document.body.appendChild(i);
+    i.addEventListener('change',function(){var f=i.files&&i.files[0];i.value='';if(f)readBackupFile(f)})}
+  return i;
+}
+function pickBackup(){restoreInput().click()}
+function readBackupFile(f){
+  var fr=new FileReader();
+  fr.onload=function(){checkBackup(String(fr.result||''),f.name)};
+  fr.onerror=function(){restoreError('invalid',null,f.name)};
+  fr.readAsText(f);
+}
+/* Prüfen: JSON, Kennung, Pflichtteile, Datenversion (03 AG) – nichts wird geändert */
+function checkBackup(text,fname){
+  var b;try{b=JSON.parse(text)}catch(e){return restoreError('invalid',null,fname)}
+  if(!b||typeof b!=='object'||b.app!=='MealPrep'||b.art!=='backup'||!b.daten||typeof b.daten!=='object')return restoreError('invalid',null,fname);
+  var dv=typeof b.datenVersion==='number'?b.datenVersion:(typeof b.daten.v==='number'?b.daten.v:null);
+  if(dv==null||dv<1||Math.floor(dv)!==dv)return restoreError('invalid',null,fname);
+  if(dv>DATA_VERSION)return restoreError('newer',dv,fname);
+  var d=b.daten;if(!d.weeks||typeof d.weeks!=='object'||Array.isArray(d.weeks)||!d.shop||typeof d.shop!=='object')return restoreError('invalid',null,fname);
+  var mig;try{mig=JSON.parse(JSON.stringify(d));mig.v=dv;mig=migrate(mig,true);
+    if(!mig.shop||!Array.isArray(mig.shop.cats))throw new Error('Kategorien fehlen');
+    mig.library=Array.isArray(mig.library)?mig.library:[];mig.nutrition=mig.nutrition&&typeof mig.nutrition==='object'?mig.nutrition:{};
+  }catch(e){return restoreError('invalid',null,fname)}
+  var at=b.erstellt&&!isNaN(new Date(b.erstellt))?b.erstellt:null;
+  restoreUI={name:fname||'Backup.json',at:at,dv:dv,mig:mig,photo:typeof b.profilbild==='string'&&/^data:image\//.test(b.profilbild)?b.profilbild:''};
+  openRestorePreview();
+}
+function openRestorePreview(){
+  var R=restoreUI,bs=dataStats(R.mig),cs=dataStats(DB),cur=cs.weeks||cs.lib||cs.nut;
+  var rows=[['Stand',R.at?fmtD(R.at):'–',DB.saved&&cur?fmtD(DB.saved):'–'],['Wochen',bs.weeks,cs.weeks],['Eingeplante Gerichte',bs.dishes,cs.dishes],['Bibliothek',bs.lib,cs.lib],['Eigene Nährwerte',bs.nut,cs.nut],
+    ['Profilbild',R.photo?'✓ mit':'– ohne',photo()?'✓ mit':'– ohne']];
+  var older='';
+  if(R.at&&DB.saved&&cur&&new Date(R.at)<new Date(DB.saved)){var n=Math.floor((new Date(DB.saved)-new Date(R.at))/864e5);
+    older='<p class="bkold">'+svg('info',16,'#A9533A',2.2)+'<span>Das Backup ist <b>'+(n>=1?(n===1?'1 Tag':n+' Tage')+' älter':'älter')+'</b> als deine Daten auf diesem iPhone.</span></p>'}
+  openSheet('Backup wiederherstellen','<p class="small row" style="gap:6px;margin-top:-6px;font-size:14px;min-width:0">'+svg('file',16,'#5E6A67',2)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(R.name)+'</span></p>'+
+    '<div class="bkcmp"><div class="bkcr bkch"><span></span><span class="label" style="font-size:10px;text-align:right">Backup</span><span class="label" style="font-size:10px;text-align:right;color:var(--grau)">Jetzt</span></div>'+
+    rows.map(function(r){return '<div class="bkcr"><span>'+r[0]+'</span><b>'+r[1]+'</b><span class="bkcj">'+r[2]+'</span></div>'}).join('')+'</div>'+
+    older+
+    '<div class="bkwarn">'+svg('warn',20,'#A8352F',2.2)+'<span><b>Ersetzt alle aktuellen Daten</b><br>Vorher sichert die App deinen jetzigen Stand – danach kannst du „Rückgängig“ tippen.</span></div>'+
+    '<button type="button" class="btn bkred" style="min-height:52px" data-act="bk-do">'+svg('boxin',20,'#FFFFFF',2.2)+'Wiederherstellen</button>'+
+    '<button type="button" class="txtb" style="min-height:44px;font-size:15px;align-self:center" data-act="close">Abbrechen</button>');
+}
+function restoreError(kind,dv,fname){
+  restoreUI=null;
+  var t,x,btns;
+  if(kind==='newer'){t='Backup aus einer neueren App-Version';x='Dieses Backup hat Datenversion '+dv+', die App kennt bis Version '+DATA_VERSION+'. Bitte zuerst die App aktualisieren (App schließen und neu öffnen), dann nochmal versuchen.';
+    btns='<button type="button" class="btn" style="min-height:52px" data-act="close">Verstanden</button>'}
+  else{t='Diese Datei lässt sich nicht einlesen';x='Sie ist kein MealPrep-Backup oder beschädigt. Wähle die Datei „MealPrep-Backup-…json“.';
+    btns='<button type="button" class="btn" style="min-height:52px" data-act="bk-restore">'+svg('file',20,'#FFFFFF',2.2)+'Andere Datei wählen</button><button type="button" class="txtb" style="min-height:44px;font-size:15px;align-self:center" data-act="close">Schließen</button>'}
+  openSheet('Backup wiederherstellen','<div class="bkerr"><span class="bkerri">'+svg('warn',28,'#A8352F',2.2)+'</span><p class="bkerrt">'+t+'</p><p style="font-size:15px;line-height:1.45">'+esc(x)+'</p>'+
+    '<p class="bkok">'+svg('check',18,'#3A7531',2.6)+'Deine Daten bleiben unverändert.</p></div>'+btns);
+}
+function resetUIState(){dashUI.week=null;dashUI.month=false;wocheUI.week=todayKey();wocheUI.noteEdit=null;shopUI.week=todayKey();shopUI.adding=null;libUI.open=null;libUI.q='';nutriUI=null;form=null}
+/* Ersetzen (E2): erst den jetzigen Stand sichern, dann Daten + Profilbild schreiben; Speicher voll → nichts ändern */
+function doRestore(){
+  var R=restoreUI;if(!R)return;
+  var prev={at:new Date().toISOString(),data:ls.get(KEY)||JSON.stringify(DB),photo:photo(),last:ls.get(BK_LAST),snooze:ls.get(BK_SNOOZE)};
+  lsDel(BK_PREV);
+  if(!strictSet(BK_PREV,JSON.stringify(prev))){closeSheet();toast('Nicht genug Speicher frei – nichts geändert');return}
+  var d=R.mig;
+  if(!strictSet(KEY,JSON.stringify(d))||!(R.photo?strictSet(PHOTO_KEY,R.photo):(lsDel(PHOTO_KEY),true))){
+    strictSet(KEY,prev.data);if(prev.photo)strictSet(PHOTO_KEY,prev.photo);else lsDel(PHOTO_KEY);lsDel(BK_PREV);
+    closeSheet();toast('Nicht genug Speicher frei – nichts geändert');return;
+  }
+  DB=d;readOnly=false;
+  ls.set(BK_LAST,JSON.stringify({at:R.at||new Date().toISOString(),restored:true}));lsDel(BK_SNOOZE);bkJustNow=false;
+  restoreUI=null;resetUIState();rollover();closeSheet();setRoute('dashboard');
+  toast('Backup vom '+(R.at?fmtD(R.at):'?')+' eingespielt',undoRestore,'Rückgängig',10000);
+}
+/* Rückgängig (Leiste) bzw. „Zurückholen“ (Profil): alles wie vorher, auch „Letztes Backup“ und die Erinnerung */
+function undoRestore(){
+  var p=bkPrev();if(!p){toast('Kein gesicherter Stand mehr vorhanden');return}
+  strictSet(KEY,p.data);if(p.photo)strictSet(PHOTO_KEY,p.photo);else lsDel(PHOTO_KEY);
+  if(p.last)ls.set(BK_LAST,p.last);else lsDel(BK_LAST);
+  if(p.snooze)ls.set(BK_SNOOZE,p.snooze);else lsDel(BK_SNOOZE);
+  lsDel(BK_PREV);bkJustNow=false;readOnly=false;load();if(!DB.library)DB.library=[];rollover();
+  var r=route;resetUIState();setRoute(r==='profil'?'profil':'dashboard');toast('✓ Vorheriger Stand wiederhergestellt');
+}
+
+/* ---------- AI–AM · Barcode (ZXing + Open Food Facts) ---------- */
+var NV_KEYS=['kcal','p','f','k'],NV_NAMES={kcal:'Kalorien',p:'Protein',f:'Fett',k:'Kohlenhydrate'};
+var OFF_URL='https://world.openfoodfacts.org/api/v2/product/',OFF_TIMEOUT=10000;
+/* Prüfziffer GTIN (EAN-8, UPC-A, EAN-13) */
+function gtinOk(s){var d=s.split('').map(Number),c=d.pop(),sum=0;for(var i=d.length-1,w=3;i>=0;i--,w=w===3?1:3)sum+=d[i]*w;return (10-sum%10)%10===c}
+/* UPC-E (8 Ziffern) → UPC-A (12 Ziffern) */
+function upcE2A(s){
+  if(!/^[01]\d{7}$/.test(s))return null;var ns=s[0],m=s.slice(1,7),c=s[7],l=m[5],a;
+  if(l<'3')a=ns+m[0]+m[1]+l+'0000'+m[2]+m[3]+m[4];
+  else if(l==='3')a=ns+m[0]+m[1]+m[2]+'00000'+m[3]+m[4];
+  else if(l==='4')a=ns+m[0]+m[1]+m[2]+m[3]+'00000'+m[4];
+  else a=ns+m[0]+m[1]+m[2]+m[3]+m[4]+'0000'+l;
+  a+=c;return gtinOk(a)?a:null;
+}
+/* Nummer prüfen und für die Suche vereinheitlichen; null = ungültig */
+function normCode(raw,fmt){
+  var s=String(raw||'').replace(/[\s-]/g,'');if(!/^\d+$/.test(s))return null;
+  if(fmt==='UPC-E'||fmt==='UPCE'){return upcE2A(s)}
+  if(s.length===8)return gtinOk(s)?s:upcE2A(s);
+  if(s.length===12||s.length===13)return gtinOk(s)?s:null;
+  return null;
+}
+function r1(n){return Math.round(n*10)/10}
+/* Antwort von Open Food Facts → Werte pro 100 g (nur kcal, P, F, KH; nie Gramm pro Stück/EL) */
+function offValues(nm){
+  nm=nm||{};var v={},n=function(k){var x=nm[k];return x==null||x===''||isNaN(+x)?null:+x};
+  var kc=n('energy-kcal_100g'),kj=n('energy-kj_100g');if(kc==null&&kj!=null)kc=kj/4.184;if(kc==null&&n('energy_100g')!=null)kc=n('energy_100g')/4.184;
+  if(kc!=null)v.kcal=Math.round(kc);
+  if(n('proteins_100g')!=null)v.p=r1(n('proteins_100g'));
+  if(n('fat_100g')!=null)v.f=r1(n('fat_100g'));
+  if(n('carbohydrates_100g')!=null)v.k=r1(n('carbohydrates_100g'));
+  return v;
+}
+var bcSeq=0;
+function bcLookup(code){
+  var U=nutriUI;if(!U)return;nutriRead();
+  var my=++bcSeq;U.bc={state:'loading',code:code};nutriRerender();
+  if(navigator.onLine===false){U.bc={state:'offline',code:code};nutriRerender();return}
+  var ctl=window.AbortController?new AbortController():null,timedOut=false;
+  var tm=setTimeout(function(){timedOut=true;if(ctl)ctl.abort()},OFF_TIMEOUT);
+  U.bc.abort=function(){if(ctl)ctl.abort()};
+  fetch(OFF_URL+code+'.json?fields=product_name,product_name_de,brands,nutriments',{signal:ctl?ctl.signal:undefined,headers:{'Accept':'application/json'}})
+    .then(function(res){if(!res.ok&&res.status!==404)throw new Error('HTTP '+res.status);return res.json()})
+    .then(function(j){clearTimeout(tm);if(my!==bcSeq||nutriUI!==U)return;bcResult(code,j)})
+    .catch(function(){clearTimeout(tm);if(my!==bcSeq||nutriUI!==U)return;
+      if(!timedOut&&U.bc&&U.bc.cancelled)return;
+      U.bc={state:'offline',code:code};nutriRerender()});
+}
+function bcCancel(){var U=nutriUI;if(!U||!U.bc)return;bcSeq++;if(U.bc.abort){U.bc.cancelled=true;U.bc.abort()}nutriRead();U.bc=null;nutriRerender()}
+function bcResult(code,j){
+  var U=nutriUI;nutriRead();U.ean=code;
+  var p=j&&j.status===1&&j.product;
+  if(!p){U.bc={state:'notfound',code:code};nutriRerender();return}
+  var name=String(p.product_name_de||p.product_name||'').trim(),vals=offValues(p.nutriments),got=NV_KEYS.filter(function(k){return vals[k]!=null});
+  if(!got.length){U.bc={state:'notfound',code:code,nodata:true,product:name};nutriRerender();return}
+  U.mark={};U.chg={};
+  NV_KEYS.forEach(function(k){if(vals[k]!=null){U.v[k]=vals[k];U.mark[k]='ok'}else{U.v[k]=null;U.mark[k]='miss'}});
+  U.bc={state:got.length===4?'found':'partial',code:code,product:name||'Produkt ohne Namen',miss:NV_KEYS.filter(function(k){return vals[k]==null}),got:got.length};
+  nutriRerender();
+}
+function nutriRerender(){
+  var U=nutriUI;if(!U||!document.querySelector('[data-nv]'))return;
+  var sh=document.querySelector('#layer .sheet'),y=sh?sh.scrollTop:0;
+  openNutriSheet(U.name,U.unit,null,true);var s2=document.querySelector('#layer .sheet');if(s2)s2.scrollTop=y;
+}
+/* Wiederverwendbare Bausteine (auch für KI in Paket 2/3): Herkunfts-Box, Status-Box, Feld-Markierung */
+function originBox(o){
+  return '<div class="obox" role="status"><span class="itile">'+svg(o.icon,20,'#9C4A32',2)+'</span><span class="oboxt"><span class="label" style="font-size:10px;color:var(--terra-dk)">'+o.label+'</span>'+
+    '<b class="oboxn">'+esc(o.title)+'</b><span class="small" style="font-size:12px">'+esc(o.sub)+'</span></span>'+
+    (o.act?'<button type="button" class="obtn" aria-label="'+o.actLabel+'" data-act="'+o.act+'">'+svg(o.actIcon||o.icon,22,'#276B67',2)+'</button>':'<span></span>')+'</div>';
+}
+function statusBox(icon,title,text){return '<div class="sbox" role="status">'+svg(icon,22,'#276B67',2)+'<span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">'+title+'</b><span style="font-size:13px;line-height:1.45">'+text+'</span></span></div>'}
+function fieldMark(m){return m==='ok'?'<span class="fmk fmk-ok"><i></i>übernommen</span>':m==='miss'?'<span class="fmk fmk-miss">'+svg('info',12,'#A9533A',2.4)+'fehlt</span>':''}
+function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1]}
+function bcNumField(){
+  var U=nutriUI,e=U.numErr;
+  return '<div class="bcnum"><label class="label" for="bcNum" style="font-size:10px">Barcode-Nummer</label><div class="bcnr"><input type="text" id="bcNum" inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="z. B. 4001234567890" value="'+esc(U.num||'')+'" aria-invalid="'+!!e+'">'+
+    '<button type="button" class="bcsearch" data-act="bc-search">'+svg('search',18,'#FFFFFF',2.4)+'Suchen</button></div>'+
+    (e?'<p class="bcerr">'+svg('warn',16,'#A8352F',2.2)+'Bitte die Ziffern prüfen.</p>':'<p class="small" style="font-size:12px">8 oder 13 Ziffern – stehen unter den Strichen.</p>')+'</div>';
+}
+function bcArea(){
+  var U=nutriUI,b=U.bc,scanBtn=function(t,act){return '<button type="button" class="btn sec" style="min-height:44px;font-family:var(--f-text);font-size:15px" data-act="'+(act||'bc-scan')+'">'+svg('barcode',20,'#276B67',2)+t+'</button>'};
+  if(!b)return '<button type="button" class="btn sec" style="min-height:52px;font-family:var(--f-text)" data-act="bc-scan">'+svg('barcode',22,'#276B67',2)+'Barcode scannen</button>'+
+    '<p class="small" style="text-align:center;font-size:12px;margin-top:-6px">Sucht bei Open Food Facts – gesendet wird nur die Barcode-Nummer.</p>';
+  if(b.state==='loading')return '<div class="lbox" role="status"><span class="itile w"><span class="spin"></span></span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><b style="font-size:15px">Suche bei Open Food Facts …</b><span class="small" style="font-size:12px">Barcode '+b.code+'</span></span>'+
+    '<button type="button" class="txtb" style="min-height:44px;font-size:14px" data-act="bc-cancel">Abbrechen</button></div>';
+  if(b.state==='found'||b.state==='partial')return originBox({icon:'barcode',label:'Aus Open Food Facts · bitte prüfen',title:b.product,sub:'Barcode '+b.code+' · Werte pro 100 g',act:'bc-scan',actLabel:'Neu scannen'})+
+    (b.state==='partial'?'<p class="bcpart">'+svg('info',16,'#A9533A',2.2)+'<span>'+b.got+' von 4 Werten gefunden – '+andList(b.miss.map(function(k){return NV_NAMES[k]}))+' bitte von der Packung ergänzen.</span></p>':'')+
+    '<p class="small" style="font-size:12px;line-height:1.45">Übernommene Werte sind markiert – mit der Packung vergleichen, ggf. ändern, dann speichern.</p>';
+  if(b.state==='notfound')return (b.nodata?statusBox('info','Keine Nährwerte bei Open Food Facts','„'+esc(b.product||'Produkt')+'“ (Barcode '+b.code+') hat dort keine Nährwerte. Trag die Werte von der Packung unten ein.')
+      :statusBox('info','Nicht bei Open Food Facts gefunden','Barcode '+b.code+' ist dort noch nicht erfasst. Trag die Werte von der Packung unten ein.'))+scanBtn('Nochmal scannen');
+  if(b.state==='offline')return statusBox('wifioff','Keine Internetverbindung','Die Barcode-Suche geht gerade nicht. Werte von Hand eintragen oder später nochmal scannen.')+scanBtn('Nochmal versuchen',b.code?'bc-retry':'bc-scan');
+  if(b.state==='nocam')return statusBox('camoff','Kein Zugriff auf die Kamera','Erlaube ihn in den iPhone-Einstellungen – oder gib die Nummer unter dem Barcode ein.')+bcNumField();
+  if(b.state==='manual')return bcNumField()+'<button type="button" class="txtb" style="min-height:44px;font-size:14px;align-self:center" data-act="bc-scan">'+svg('barcode',18,'#276B67',2)+'Doch scannen</button>';
+  return '';
+}
+function bcSearchNum(){
+  var U=nutriUI,i=document.getElementById('bcNum');if(!U||!i)return;U.num=i.value;
+  var c=normCode(i.value);if(!c){nutriRead();U.numErr=true;nutriRerender();var j=document.getElementById('bcNum');if(j)j.focus();return}
+  U.numErr=false;U.num='';bcLookup(c);
+}
+
+/* Kamera-Vollbild (AJ) – ZXing wird erst hier geladen */
+var zxP=null,cam=null;
+function loadZXing(){
+  if(zxP)return zxP;
+  zxP=new Promise(function(res,rej){
+    if(window.ZXingWASM)return res(window.ZXingWASM);
+    var s=document.createElement('script');s.src='zxing/zxing-reader.js';s.async=true;
+    s.onload=function(){var Z=window.ZXingWASM;if(!Z)return rej(new Error('ZXing fehlt'));
+      try{Z.prepareZXingModule({overrides:{locateFile:function(p,prefix){return /\.wasm$/.test(p)?new URL('zxing/zxing_reader.wasm',location.href).href:prefix+p}},fireImmediately:true})}catch(e){}
+      res(Z)};
+    s.onerror=function(){rej(new Error('ZXing nicht geladen'))};document.head.appendChild(s);
+  });
+  zxP.catch(function(){zxP=null});
+  return zxP;
+}
+function camHtml(){
+  return '<div class="cam" id="cam" role="dialog" aria-modal="true" aria-label="Barcode scannen"><video id="camV" playsinline muted autoplay></video>'+
+    '<div class="camframe" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b></b></div>'+
+    '<button type="button" class="camx" data-act="cam-x">'+svg('x',20,'#FFFFFF',2.4)+'Abbrechen</button>'+
+    '<p class="camt1">Barcode in den Rahmen halten</p><p class="camt2" id="camHint">Wird erkannt, schließt die Kamera von selbst.</p>'+
+    '<div class="camfoot"><button type="button" class="btn camnum" data-act="cam-num">'+svg('keyboard',22,'#2B3533',2)+'Nummer eingeben</button><p>Barcode nicht lesbar? Die Nummer steht unter den Strichen.</p></div></div>';
+}
+function openCam(){
+  var U=nutriUI;if(!U)return;nutriRead();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){U.bc={state:'nocam'};nutriRerender();return}
+  closeCam();
+  var wrap=document.createElement('div');wrap.innerHTML=camHtml();var el=wrap.firstChild;document.getElementById('root').appendChild(el);
+  cam={el:el,stream:null,stop:false,busy:false};var my=cam;
+  var zx=loadZXing();
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(st){
+    if(my.stop||cam!==my){st.getTracks().forEach(function(t){t.stop()});return}
+    my.stream=st;var v=document.getElementById('camV');v.srcObject=st;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+    zx.then(function(Z){if(cam===my&&!my.stop)scanLoop(my,Z)},function(){if(cam!==my)return;closeCam();if(nutriUI){nutriUI.bc={state:'offline'};nutriRerender()}});
+  },function(){if(cam!==my)return;closeCam();if(nutriUI){nutriUI.bc={state:'nocam'};nutriRerender();var i=document.getElementById('bcNum');if(i)i.focus()}});
+}
+function closeCam(){
+  if(!cam)return;cam.stop=true;if(cam.stream)cam.stream.getTracks().forEach(function(t){t.stop()});
+  var v=document.getElementById('camV');if(v)v.srcObject=null;if(cam.el)cam.el.remove();cam=null;
+}
+var SCAN_OPTS={formats:['EAN13','EAN8','UPCA','UPCE'],tryHarder:true,maxNumberOfSymbols:1};
+function scanLoop(my,Z){
+  var v=document.getElementById('camV'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  function tick(){
+    if(my.stop||cam!==my)return;
+    var vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh){setTimeout(tick,150);return}
+    /* Mitte des Bildes (breiter Streifen wie der Rahmen) lesen, verkleinert */
+    var sw=Math.round(vw*0.9),sh=Math.round(Math.min(vh,vw*0.55)),sx=Math.round((vw-sw)/2),sy=Math.round((vh-sh)/2),sc=Math.min(1,960/sw);
+    cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);cx.drawImage(v,sx,sy,sw,sh,0,0,cv.width,cv.height);
+    var img;try{img=cx.getImageData(0,0,cv.width,cv.height)}catch(e){setTimeout(tick,200);return}
+    Z.readBarcodes(img,SCAN_OPTS).then(function(r){
+      if(my.stop||cam!==my)return;
+      var hit=(r||[]).find(function(x){return x.isValid&&normCode(x.text,x.format)});
+      if(hit){var c=normCode(hit.text,hit.format);closeCam();bcLookup(c);return}
+      setTimeout(tick,120);
+    },function(){setTimeout(tick,250)});
+  }
+  tick();
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&cam){closeCam()}});
+
+/* Eingaben im Nährwert-Sheet: Markierung „übernommen“/„fehlt“ verschwindet beim Ändern (Teal-Rand = geändert) */
+document.addEventListener('input',function(e){
+  var k=e.target.getAttribute&&e.target.getAttribute('data-nv');
+  if(k&&nutriUI&&nutriUI.mark&&nutriUI.mark[k]){delete nutriUI.mark[k];nutriUI.chg=nutriUI.chg||{};nutriUI.chg[k]=true;
+    var f=e.target.closest('.nfield');if(f){f.classList.remove('mk-ok','mk-miss');f.classList.add('chg');var m=f.querySelector('.fmk');if(m)m.remove()}}
+  if(e.target.id==='bcNum'&&nutriUI){nutriUI.num=e.target.value}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='bcNum'){e.preventDefault();bcSearchNum()}});
+
+/* Aktionen M11 (eigener Listener, damit der große Klick-Verteiler unverändert bleibt) */
+document.addEventListener('click',function(e){
+  if(suppressClick)return;var a=e.target.closest&&e.target.closest('[data-act]');if(!a)return;
+  var act=a.getAttribute('data-act');
+  if(act==='bk-go')bkGo();
+  else if(act==='bk-snooze')bkSnooze();
+  else if(act==='bk-create')createBackup();
+  else if(act==='bk-restore')pickBackup();
+  else if(act==='bk-do')doRestore();
+  else if(act==='bk-prev')undoRestore();
+  else if(act==='bc-scan'){if(nutriUI){nutriUI.numErr=false}openCam()}
+  else if(act==='bc-retry'){if(nutriUI&&nutriUI.bc&&nutriUI.bc.code)bcLookup(nutriUI.bc.code)}
+  else if(act==='bc-cancel')bcCancel();
+  else if(act==='bc-search')bcSearchNum();
+  else if(act==='cam-x')closeCam();
+  else if(act==='cam-num'){closeCam();if(nutriUI){nutriRead();nutriUI.bc={state:'manual'};nutriUI.numErr=false;nutriRerender();var i=document.getElementById('bcNum');if(i)i.focus()}}
+  else if(act==='close'&&nutriUI&&nutriUI.bc&&nutriUI.bc.state==='loading'){bcSeq++;if(nutriUI.bc.abort)nutriUI.bc.abort()}
+});
+bkPrev();/* abgelaufene Sicherung (älter als 7 Tage) beim Start löschen */
 
 /* ---------- Start ---------- */
 load();
