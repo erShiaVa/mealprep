@@ -49,3 +49,6 @@
   <li><strong>Nährwerte:</strong> pro Portion, im Vergleich zum Tagesziel.</li>
   <li><strong>Rezeptbibliothek:</strong> Lieblingsgerichte speichern und wiederverwenden.</li>
 </ul>
+
+
+
